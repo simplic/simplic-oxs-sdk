@@ -48,6 +48,7 @@ namespace Simplic.OxS.SDK.Contract
         /// <param name="reference">Gets or sets the reference of the order..</param>
         /// <param name="notes">Gets or sets the notes of the order..</param>
         /// <param name="source">source.</param>
+        /// <param name="department">department.</param>
         /// <param name="items">Gets or sets the items of the order..</param>
         /// <param name="createDateTime">Gets or sets the create date time..</param>
         /// <param name="createUserId">Gets or sets the create user id..</param>
@@ -56,7 +57,7 @@ namespace Simplic.OxS.SDK.Contract
         /// <param name="updateUserId">Gets or sets the update user id..</param>
         /// <param name="updateUserName">Gets or sets the update user name..</param>
         /// <param name="contactPerson">contactPerson.</param>
-        public OrderModel(Guid id = default(Guid), Guid organizationId = default(Guid), string number = default(string), Guid? contractId = default(Guid?), string contractNumber = default(string), Guid? projectId = default(Guid?), string projectName = default(string), BillableContactModel customer = default(BillableContactModel), OrderStatusModel status = default(OrderStatusModel), string reference = default(string), string notes = default(string), OrderSourceModel source = default(OrderSourceModel), List<OrderItemModel> items = default(List<OrderItemModel>), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string), OrderContactPersonModel contactPerson = default(OrderContactPersonModel))
+        public OrderModel(Guid id = default(Guid), Guid organizationId = default(Guid), string number = default(string), Guid? contractId = default(Guid?), string contractNumber = default(string), Guid? projectId = default(Guid?), string projectName = default(string), BillableContactModel customer = default(BillableContactModel), OrderStatusModel status = default(OrderStatusModel), string reference = default(string), string notes = default(string), OrderSourceModel source = default(OrderSourceModel), DepartmentModel department = default(DepartmentModel), List<OrderItemModel> items = default(List<OrderItemModel>), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string), OrderContactPersonModel contactPerson = default(OrderContactPersonModel))
         {
             this.Id = id;
             this.OrganizationId = organizationId;
@@ -70,6 +71,7 @@ namespace Simplic.OxS.SDK.Contract
             this.Reference = reference;
             this.Notes = notes;
             this.Source = source;
+            this.Department = department;
             this.Items = items;
             this.CreateDateTime = createDateTime;
             this.CreateUserId = createUserId;
@@ -162,6 +164,12 @@ namespace Simplic.OxS.SDK.Contract
         public OrderSourceModel Source { get; set; }
 
         /// <summary>
+        /// Gets or Sets Department
+        /// </summary>
+        [DataMember(Name = "department", EmitDefaultValue = false)]
+        public DepartmentModel Department { get; set; }
+
+        /// <summary>
         /// Gets or sets the items of the order.
         /// </summary>
         /// <value>Gets or sets the items of the order.</value>
@@ -236,6 +244,7 @@ namespace Simplic.OxS.SDK.Contract
             sb.Append("  Reference: ").Append(Reference).Append("\n");
             sb.Append("  Notes: ").Append(Notes).Append("\n");
             sb.Append("  Source: ").Append(Source).Append("\n");
+            sb.Append("  Department: ").Append(Department).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  CreateDateTime: ").Append(CreateDateTime).Append("\n");
             sb.Append("  CreateUserId: ").Append(CreateUserId).Append("\n");
@@ -340,6 +349,11 @@ namespace Simplic.OxS.SDK.Contract
                     this.Source.Equals(input.Source))
                 ) && 
                 (
+                    this.Department == input.Department ||
+                    (this.Department != null &&
+                    this.Department.Equals(input.Department))
+                ) && 
+                (
                     this.Items == input.Items ||
                     this.Items != null &&
                     input.Items != null &&
@@ -438,6 +452,10 @@ namespace Simplic.OxS.SDK.Contract
                 if (this.Source != null)
                 {
                     hashCode = (hashCode * 59) + this.Source.GetHashCode();
+                }
+                if (this.Department != null)
+                {
+                    hashCode = (hashCode * 59) + this.Department.GetHashCode();
                 }
                 if (this.Items != null)
                 {

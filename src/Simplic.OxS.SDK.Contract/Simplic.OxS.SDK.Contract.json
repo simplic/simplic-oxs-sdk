@@ -10391,6 +10391,12 @@
                         "format": "uuid",
                         "nullable": true
                     },
+                    "departmentId": {
+                        "type": "string",
+                        "description": "Gets or sets the department id.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
                     "contactPerson": {
                         "$ref": "#/components/schemas/OrderContactPersonModel"
                     },
@@ -11287,6 +11293,9 @@
                     },
                     "source": {
                         "$ref": "#/components/schemas/OrderSourceModel"
+                    },
+                    "department": {
+                        "$ref": "#/components/schemas/DepartmentModel"
                     },
                     "items": {
                         "type": "array",
@@ -14571,6 +14580,12 @@
                     "sourceId": {
                         "type": "string",
                         "description": "Gets or sets the id of the source.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "departmentId": {
+                        "type": "string",
+                        "description": "Gets or sets the department id.",
                         "format": "uuid",
                         "nullable": true
                     },

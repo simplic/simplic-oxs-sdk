@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **Reference** | **string** | Gets or sets the reference of the order. | [optional] 
 **Notes** | **string** | Gets or sets the notes of the order. | [optional] 
 **SourceId** | **Guid?** | Gets or sets the id of the source. | [optional] 
+**DepartmentId** | **Guid?** | Gets or sets the department id. | [optional] 
 **ContactPerson** | [**OrderContactPersonModel**](OrderContactPersonModel.md) |  | [optional] 
 **Items** | [**List&lt;OrderItemRequestModel&gt;**](OrderItemRequestModel.md) | Gets or sets the items of the order. | [optional] 
 

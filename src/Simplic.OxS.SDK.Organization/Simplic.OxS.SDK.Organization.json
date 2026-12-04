@@ -4604,6 +4604,62 @@
                 "additionalProperties": false,
                 "description": "Represents an organization address for a response"
             },
+            "BankAccountModel": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Gets or sets the bank account name.",
+                        "nullable": true
+                    },
+                    "iban": {
+                        "type": "string",
+                        "description": "Gets or sets the IBAN.",
+                        "nullable": true
+                    },
+                    "bic": {
+                        "type": "string",
+                        "description": "Gets or sets the BIC.",
+                        "nullable": true
+                    },
+                    "bank": {
+                        "$ref": "#/components/schemas/BankModel"
+                    },
+                    "isDefault": {
+                        "type": "boolean",
+                        "description": "Gets or sets whether this is the default account."
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents a bank account."
+            },
+            "BankModel": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Gets or sets the id.",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Gets or sets the name.",
+                        "nullable": true
+                    },
+                    "bic": {
+                        "type": "string",
+                        "description": "Gets or sets the BIC.",
+                        "nullable": true
+                    },
+                    "bankCode": {
+                        "type": "string",
+                        "description": "Gets or sets the bank code.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents a bank."
+            },
             "BillingAddressModel": {
                 "type": "object",
                 "properties": {
@@ -4793,6 +4849,14 @@
                     "sepaCreditorIdentificationNumber": {
                         "type": "string",
                         "description": "Gets or sets the SEPA creditor identification number.",
+                        "nullable": true
+                    },
+                    "bankAccounts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BankAccountModel"
+                        },
+                        "description": "Gets or sets the bank accounts.",
                         "nullable": true
                     },
                     "timeZoneId": {
@@ -5569,6 +5633,14 @@
                         "description": "Gets or sets the SEPA creditor identification number.",
                         "nullable": true
                     },
+                    "bankAccounts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BankAccountModel"
+                        },
+                        "description": "Gets or sets the bank accounts.",
+                        "nullable": true
+                    },
                     "timeZoneId": {
                         "type": "string",
                         "description": "Gets or sets the id of the time zone of the organization site, as used by\r\nM:System.TimeZoneInfo.FindSystemTimeZoneById(System.String). Defaults to the IANA id\r\n\"Europe/Berlin\" so it also resolves on Linux based microservices.",
@@ -5607,6 +5679,14 @@
                     "sepaCreditorIdentificationNumber": {
                         "type": "string",
                         "description": "Gets or sets the SEPA creditor identification number.",
+                        "nullable": true
+                    },
+                    "bankAccounts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BankAccountModel"
+                        },
+                        "description": "Gets or sets the bank accounts.",
                         "nullable": true
                     },
                     "timeZoneId": {

@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **Reference** | **string** | Gets or sets the reference of the order. | [optional] 
 **Notes** | **string** | Gets or sets the notes of the order. | [optional] 
 **Source** | [**OrderSourceModel**](OrderSourceModel.md) |  | [optional] 
+**Department** | [**DepartmentModel**](DepartmentModel.md) |  | [optional] 
 **Items** | [**List&lt;OrderItemModel&gt;**](OrderItemModel.md) | Gets or sets the items of the order. | [optional] 
 **CreateDateTime** | **DateTime** | Gets or sets the create date time. | [optional] 
 **CreateUserId** | **Guid?** | Gets or sets the create user id. | [optional] 

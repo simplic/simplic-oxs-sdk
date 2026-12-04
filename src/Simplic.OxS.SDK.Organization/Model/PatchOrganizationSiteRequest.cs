@@ -41,14 +41,16 @@ namespace Simplic.OxS.SDK.Organization
         /// <param name="email">Gets or sets the site contact email..</param>
         /// <param name="phoneNumber">Gets or sets the site contact phone number..</param>
         /// <param name="sepaCreditorIdentificationNumber">Gets or sets the SEPA creditor identification number..</param>
+        /// <param name="bankAccounts">Gets or sets the bank accounts..</param>
         /// <param name="timeZoneId">Gets or sets the id of the time zone of the organization site. Must be one of the ids  returned by the time zone endpoint..</param>
-        public PatchOrganizationSiteRequest(string name = default(string), AddressModelRequest address = default(AddressModelRequest), string email = default(string), string phoneNumber = default(string), string sepaCreditorIdentificationNumber = default(string), string timeZoneId = default(string))
+        public PatchOrganizationSiteRequest(string name = default(string), AddressModelRequest address = default(AddressModelRequest), string email = default(string), string phoneNumber = default(string), string sepaCreditorIdentificationNumber = default(string), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string timeZoneId = default(string))
         {
             this.Name = name;
             this.Address = address;
             this.Email = email;
             this.PhoneNumber = phoneNumber;
             this.SepaCreditorIdentificationNumber = sepaCreditorIdentificationNumber;
+            this.BankAccounts = bankAccounts;
             this.TimeZoneId = timeZoneId;
         }
 
@@ -87,6 +89,13 @@ namespace Simplic.OxS.SDK.Organization
         public string SepaCreditorIdentificationNumber { get; set; }
 
         /// <summary>
+        /// Gets or sets the bank accounts.
+        /// </summary>
+        /// <value>Gets or sets the bank accounts.</value>
+        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
+        public List<BankAccountModel> BankAccounts { get; set; }
+
+        /// <summary>
         /// Gets or sets the id of the time zone of the organization site. Must be one of the ids  returned by the time zone endpoint.
         /// </summary>
         /// <value>Gets or sets the id of the time zone of the organization site. Must be one of the ids  returned by the time zone endpoint.</value>
@@ -106,6 +115,7 @@ namespace Simplic.OxS.SDK.Organization
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  PhoneNumber: ").Append(PhoneNumber).Append("\n");
             sb.Append("  SepaCreditorIdentificationNumber: ").Append(SepaCreditorIdentificationNumber).Append("\n");
+            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("  TimeZoneId: ").Append(TimeZoneId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -168,6 +178,12 @@ namespace Simplic.OxS.SDK.Organization
                     this.SepaCreditorIdentificationNumber.Equals(input.SepaCreditorIdentificationNumber))
                 ) && 
                 (
+                    this.BankAccounts == input.BankAccounts ||
+                    this.BankAccounts != null &&
+                    input.BankAccounts != null &&
+                    this.BankAccounts.SequenceEqual(input.BankAccounts)
+                ) && 
+                (
                     this.TimeZoneId == input.TimeZoneId ||
                     (this.TimeZoneId != null &&
                     this.TimeZoneId.Equals(input.TimeZoneId))
@@ -202,6 +218,10 @@ namespace Simplic.OxS.SDK.Organization
                 if (this.SepaCreditorIdentificationNumber != null)
                 {
                     hashCode = (hashCode * 59) + this.SepaCreditorIdentificationNumber.GetHashCode();
+                }
+                if (this.BankAccounts != null)
+                {
+                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
                 }
                 if (this.TimeZoneId != null)
                 {

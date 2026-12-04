@@ -46,9 +46,10 @@ namespace Simplic.OxS.SDK.Contract
         /// <param name="reference">Gets or sets the reference of the order..</param>
         /// <param name="notes">Gets or sets the notes of the order..</param>
         /// <param name="sourceId">Gets or sets the id of the source..</param>
+        /// <param name="departmentId">Gets or sets the department id..</param>
         /// <param name="contactPerson">contactPerson.</param>
         /// <param name="items">Gets or sets the items of the order..</param>
-        public UpdateOrderRequest(string number = default(string), DateTime? date = default(DateTime?), Guid? contractId = default(Guid?), string contractNumber = default(string), Guid? projectId = default(Guid?), string projectName = default(string), BillableContactRequestModel customer = default(BillableContactRequestModel), string reference = default(string), string notes = default(string), Guid? sourceId = default(Guid?), OrderContactPersonModel contactPerson = default(OrderContactPersonModel), List<OrderItemRequestModel> items = default(List<OrderItemRequestModel>))
+        public UpdateOrderRequest(string number = default(string), DateTime? date = default(DateTime?), Guid? contractId = default(Guid?), string contractNumber = default(string), Guid? projectId = default(Guid?), string projectName = default(string), BillableContactRequestModel customer = default(BillableContactRequestModel), string reference = default(string), string notes = default(string), Guid? sourceId = default(Guid?), Guid? departmentId = default(Guid?), OrderContactPersonModel contactPerson = default(OrderContactPersonModel), List<OrderItemRequestModel> items = default(List<OrderItemRequestModel>))
         {
             this.Number = number;
             this.Date = date;
@@ -60,6 +61,7 @@ namespace Simplic.OxS.SDK.Contract
             this.Reference = reference;
             this.Notes = notes;
             this.SourceId = sourceId;
+            this.DepartmentId = departmentId;
             this.ContactPerson = contactPerson;
             this.Items = items;
         }
@@ -134,6 +136,13 @@ namespace Simplic.OxS.SDK.Contract
         public Guid? SourceId { get; set; }
 
         /// <summary>
+        /// Gets or sets the department id.
+        /// </summary>
+        /// <value>Gets or sets the department id.</value>
+        [DataMember(Name = "departmentId", EmitDefaultValue = true)]
+        public Guid? DepartmentId { get; set; }
+
+        /// <summary>
         /// Gets or Sets ContactPerson
         /// </summary>
         [DataMember(Name = "contactPerson", EmitDefaultValue = false)]
@@ -164,6 +173,7 @@ namespace Simplic.OxS.SDK.Contract
             sb.Append("  Reference: ").Append(Reference).Append("\n");
             sb.Append("  Notes: ").Append(Notes).Append("\n");
             sb.Append("  SourceId: ").Append(SourceId).Append("\n");
+            sb.Append("  DepartmentId: ").Append(DepartmentId).Append("\n");
             sb.Append("  ContactPerson: ").Append(ContactPerson).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("}\n");
@@ -252,6 +262,11 @@ namespace Simplic.OxS.SDK.Contract
                     this.SourceId.Equals(input.SourceId))
                 ) && 
                 (
+                    this.DepartmentId == input.DepartmentId ||
+                    (this.DepartmentId != null &&
+                    this.DepartmentId.Equals(input.DepartmentId))
+                ) && 
+                (
                     this.ContactPerson == input.ContactPerson ||
                     (this.ContactPerson != null &&
                     this.ContactPerson.Equals(input.ContactPerson))
@@ -312,6 +327,10 @@ namespace Simplic.OxS.SDK.Contract
                 if (this.SourceId != null)
                 {
                     hashCode = (hashCode * 59) + this.SourceId.GetHashCode();
+                }
+                if (this.DepartmentId != null)
+                {
+                    hashCode = (hashCode * 59) + this.DepartmentId.GetHashCode();
                 }
                 if (this.ContactPerson != null)
                 {
