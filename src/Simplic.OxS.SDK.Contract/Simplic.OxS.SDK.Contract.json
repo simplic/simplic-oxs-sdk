@@ -11057,6 +11057,10 @@
                         "type": "boolean",
                         "description": "Gets or sets a value indicating whether the item has been approved."
                     },
+                    "completed": {
+                        "type": "boolean",
+                        "description": "Gets or sets a value indicating whether the item has been completed."
+                    },
                     "productIsAvailable": {
                         "type": "boolean",
                         "description": "Gets or sets a value indicating whether the product is available."
@@ -11196,6 +11200,11 @@
                     "approved": {
                         "type": "boolean",
                         "description": "Gets or sets a value indicating whether the item has been approved.",
+                        "nullable": true
+                    },
+                    "completed": {
+                        "type": "boolean",
+                        "description": "Gets or sets a value indicating whether the item has been completed.",
                         "nullable": true
                     },
                     "productIsAvailable": {

@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **PriceUnit** | [**QuantityUnitModel**](QuantityUnitModel.md) |  | [optional] 
 **Department** | [**DepartmentModel**](DepartmentModel.md) |  | [optional] 
 **Approved** | **bool** | Gets or sets a value indicating whether the item has been approved. | [optional] 
+**Completed** | **bool** | Gets or sets a value indicating whether the item has been completed. | [optional] 
 **ProductIsAvailable** | **bool** | Gets or sets a value indicating whether the product is available. | [optional] 
 **StartLoadDateTime** | **DateTime?** | Gets or sets the start date and time of the load. | [optional] 
 **EndLoadDateTime** | **DateTime?** | Gets or sets the end date and time of the load. | [optional] 
