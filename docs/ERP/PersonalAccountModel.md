@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **SaleTermsOfPayment** | [**TermsOfPaymentModel**](TermsOfPaymentModel.md) |  | [optional] 
 **PurchaseTermsOfPayment** | [**TermsOfPaymentModel**](TermsOfPaymentModel.md) |  | [optional] 
 **TaxGroup** | [**TaxGroupModel**](TaxGroupModel.md) |  | [optional] 
+**PaymentMethod** | [**PaymentMethodSubsetModel**](PaymentMethodSubsetModel.md) |  | [optional] 
 **PersonalAccountGroup** | [**PersonalAccountGroupSubsetModel**](PersonalAccountGroupSubsetModel.md) |  | [optional] 
 **Addresses** | [**List&lt;PersonalAccountAddressModel&gt;**](PersonalAccountAddressModel.md) | Gets or sets the addresses.  A personal account can contain multiple addresses. | [optional] 
 **CreateDateTime** | **DateTime** | Gets or sets the create date time. | [optional] 

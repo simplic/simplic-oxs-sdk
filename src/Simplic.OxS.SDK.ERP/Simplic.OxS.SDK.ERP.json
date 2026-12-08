@@ -18098,6 +18098,12 @@
                         "format": "uuid",
                         "nullable": true
                     },
+                    "paymentMethodId": {
+                        "type": "string",
+                        "description": "Gets or sets the id of the payment method.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
                     "personalAccountGroupId": {
                         "type": "string",
                         "description": "Gets or sets the id of the personal account group.",
@@ -22145,6 +22151,30 @@
                 "additionalProperties": false,
                 "description": "Represents a request to create a Simplic.OxS.ERP.PaymentMethod."
             },
+            "PaymentMethodSubsetModel": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Gets or sets the payment method id.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "number": {
+                        "type": "integer",
+                        "description": "Gets or sets the payment method number.",
+                        "format": "int32",
+                        "nullable": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Gets or sets the payment method name.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the shared model for Simplic.OxS.ERP.PaymentMethodSubset."
+            },
             "PaymentMethodType": {
                 "enum": [
                     0,
@@ -22481,6 +22511,9 @@
                     },
                     "taxGroup": {
                         "$ref": "#/components/schemas/TaxGroupModel"
+                    },
+                    "paymentMethod": {
+                        "$ref": "#/components/schemas/PaymentMethodSubsetModel"
                     },
                     "personalAccountGroup": {
                         "$ref": "#/components/schemas/PersonalAccountGroupSubsetModel"
@@ -26480,6 +26513,12 @@
                     "taxGroupId": {
                         "type": "string",
                         "description": "Gets or sets the id of the tax group.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "paymentMethodId": {
+                        "type": "string",
+                        "description": "Gets or sets the id of the payment method.",
                         "format": "uuid",
                         "nullable": true
                     },

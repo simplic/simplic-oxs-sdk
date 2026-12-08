@@ -50,8 +50,9 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="saleTermsOfPaymentId">Gets or sets the id of the sale terms of payment..</param>
         /// <param name="purchaseTermsOfPaymentId">Gets or sets the id of the purchase terms of payment..</param>
         /// <param name="taxGroupId">Gets or sets the id of the tax group..</param>
+        /// <param name="paymentMethodId">Gets or sets the id of the payment method..</param>
         /// <param name="personalAccountGroupId">Gets or sets the id of the personal account group..</param>
-        public UpdatePersonalAccountRequest(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string eInvoiceType = default(string), List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? personalAccountGroupId = default(Guid?))
+        public UpdatePersonalAccountRequest(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string eInvoiceType = default(string), List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?))
         {
             this.Id = id;
             this.Number = number;
@@ -67,6 +68,7 @@ namespace Simplic.OxS.SDK.ERP
             this.SaleTermsOfPaymentId = saleTermsOfPaymentId;
             this.PurchaseTermsOfPaymentId = purchaseTermsOfPaymentId;
             this.TaxGroupId = taxGroupId;
+            this.PaymentMethodId = paymentMethodId;
             this.PersonalAccountGroupId = personalAccountGroupId;
         }
 
@@ -167,6 +169,13 @@ namespace Simplic.OxS.SDK.ERP
         public Guid? TaxGroupId { get; set; }
 
         /// <summary>
+        /// Gets or sets the id of the payment method.
+        /// </summary>
+        /// <value>Gets or sets the id of the payment method.</value>
+        [DataMember(Name = "paymentMethodId", EmitDefaultValue = true)]
+        public Guid? PaymentMethodId { get; set; }
+
+        /// <summary>
         /// Gets or sets the id of the personal account group.
         /// </summary>
         /// <value>Gets or sets the id of the personal account group.</value>
@@ -195,6 +204,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  SaleTermsOfPaymentId: ").Append(SaleTermsOfPaymentId).Append("\n");
             sb.Append("  PurchaseTermsOfPaymentId: ").Append(PurchaseTermsOfPaymentId).Append("\n");
             sb.Append("  TaxGroupId: ").Append(TaxGroupId).Append("\n");
+            sb.Append("  PaymentMethodId: ").Append(PaymentMethodId).Append("\n");
             sb.Append("  PersonalAccountGroupId: ").Append(PersonalAccountGroupId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -303,6 +313,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.TaxGroupId.Equals(input.TaxGroupId))
                 ) && 
                 (
+                    this.PaymentMethodId == input.PaymentMethodId ||
+                    (this.PaymentMethodId != null &&
+                    this.PaymentMethodId.Equals(input.PaymentMethodId))
+                ) && 
+                (
                     this.PersonalAccountGroupId == input.PersonalAccountGroupId ||
                     (this.PersonalAccountGroupId != null &&
                     this.PersonalAccountGroupId.Equals(input.PersonalAccountGroupId))
@@ -370,6 +385,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.TaxGroupId != null)
                 {
                     hashCode = (hashCode * 59) + this.TaxGroupId.GetHashCode();
+                }
+                if (this.PaymentMethodId != null)
+                {
+                    hashCode = (hashCode * 59) + this.PaymentMethodId.GetHashCode();
                 }
                 if (this.PersonalAccountGroupId != null)
                 {
