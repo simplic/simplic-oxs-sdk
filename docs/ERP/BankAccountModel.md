@@ -5,7 +5,7 @@ Represents a bank account assigned to a personal account.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Bank** | [**BankModel**](BankModel.md) |  | [optional] 
+**Bank** | [**BankSubsetModel**](BankSubsetModel.md) |  | [optional] 
 **Iban** | **string** | Gets or sets the iban. | [optional] 
 **AccountNumber** | **string** | Gets or sets the account number. | [optional] 
 **AccountHolder** | **string** | Gets or sets the account holder. | [optional] 

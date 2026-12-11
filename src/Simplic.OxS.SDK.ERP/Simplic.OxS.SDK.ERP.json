@@ -16972,7 +16972,7 @@
                 "type": "object",
                 "properties": {
                     "bank": {
-                        "$ref": "#/components/schemas/BankModel"
+                        "$ref": "#/components/schemas/BankSubsetModel"
                     },
                     "iban": {
                         "type": "string",
@@ -17105,6 +17105,34 @@
                 },
                 "additionalProperties": false,
                 "description": "Represents a bank request."
+            },
+            "BankSubsetModel": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Gets or sets the bank id.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Gets or sets the name.",
+                        "nullable": true
+                    },
+                    "bic": {
+                        "type": "string",
+                        "description": "Gets or sets the BIC.",
+                        "nullable": true
+                    },
+                    "bankCode": {
+                        "type": "string",
+                        "description": "Gets or sets the bank code.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the shared model for Simplic.OxS.ERP.BankSubset."
             },
             "BehaviorDefinitionModel": {
                 "type": "object",

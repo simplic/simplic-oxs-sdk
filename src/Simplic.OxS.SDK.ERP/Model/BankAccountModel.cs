@@ -41,7 +41,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="accountNumber">Gets or sets the account number..</param>
         /// <param name="accountHolder">Gets or sets the account holder..</param>
         /// <param name="isDefault">Gets or sets whether this is the default account..</param>
-        public BankAccountModel(BankModel bank = default(BankModel), string iban = default(string), string accountNumber = default(string), string accountHolder = default(string), bool isDefault = default(bool))
+        public BankAccountModel(BankSubsetModel bank = default(BankSubsetModel), string iban = default(string), string accountNumber = default(string), string accountHolder = default(string), bool isDefault = default(bool))
         {
             this.Bank = bank;
             this.Iban = iban;
@@ -54,7 +54,7 @@ namespace Simplic.OxS.SDK.ERP
         /// Gets or Sets Bank
         /// </summary>
         [DataMember(Name = "bank", EmitDefaultValue = false)]
-        public BankModel Bank { get; set; }
+        public BankSubsetModel Bank { get; set; }
 
         /// <summary>
         /// Gets or sets the iban.
