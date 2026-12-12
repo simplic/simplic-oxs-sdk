@@ -46,9 +46,10 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="api">api (required).</param>
         /// <param name="revision">&#x60;sha256:&#x60; plus the digest of the canonical form with this member absent. It names the content of the document..</param>
         /// <param name="limits">limits (required).</param>
+        /// <param name="dynamicEntities">dynamicEntities.</param>
         /// <param name="diagnostics">What the build could not describe. Absent on a clean build, so an incomplete document is distinguishable from an empty service..</param>
         /// <param name="types">The type pool, entities and structural types in one map keyed by id. The ordinal sort is a rule of the canonical form. (required).</param>
-        public OxSchemaDocument(string schemaVersion = default(string), string service = default(string), OxSchemaApi api = default(OxSchemaApi), string revision = default(string), OxSchemaLimits limits = default(OxSchemaLimits), List<OxSchemaDiagnostic> diagnostics = default(List<OxSchemaDiagnostic>), Dictionary<string, OxSchemaType> types = default(Dictionary<string, OxSchemaType>))
+        public OxSchemaDocument(string schemaVersion = default(string), string service = default(string), OxSchemaApi api = default(OxSchemaApi), string revision = default(string), OxSchemaLimits limits = default(OxSchemaLimits), OxSchemaDynamicEntities dynamicEntities = default(OxSchemaDynamicEntities), List<OxSchemaDiagnostic> diagnostics = default(List<OxSchemaDiagnostic>), Dictionary<string, OxSchemaType> types = default(Dictionary<string, OxSchemaType>))
         {
             // to ensure "service" is required (not null)
             if (service == null)
@@ -76,6 +77,7 @@ namespace Simplic.OxS.SDK.ERP
             this.Types = types;
             this.SchemaVersion = schemaVersion;
             this.Revision = revision;
+            this.DynamicEntities = dynamicEntities;
             this.Diagnostics = diagnostics;
         }
 
@@ -113,6 +115,12 @@ namespace Simplic.OxS.SDK.ERP
         public OxSchemaLimits Limits { get; set; }
 
         /// <summary>
+        /// Gets or Sets DynamicEntities
+        /// </summary>
+        [DataMember(Name = "dynamicEntities", EmitDefaultValue = false)]
+        public OxSchemaDynamicEntities DynamicEntities { get; set; }
+
+        /// <summary>
         /// What the build could not describe. Absent on a clean build, so an incomplete document is distinguishable from an empty service.
         /// </summary>
         /// <value>What the build could not describe. Absent on a clean build, so an incomplete document is distinguishable from an empty service.</value>
@@ -139,6 +147,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  Api: ").Append(Api).Append("\n");
             sb.Append("  Revision: ").Append(Revision).Append("\n");
             sb.Append("  Limits: ").Append(Limits).Append("\n");
+            sb.Append("  DynamicEntities: ").Append(DynamicEntities).Append("\n");
             sb.Append("  Diagnostics: ").Append(Diagnostics).Append("\n");
             sb.Append("  Types: ").Append(Types).Append("\n");
             sb.Append("}\n");
@@ -202,6 +211,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.Limits.Equals(input.Limits))
                 ) && 
                 (
+                    this.DynamicEntities == input.DynamicEntities ||
+                    (this.DynamicEntities != null &&
+                    this.DynamicEntities.Equals(input.DynamicEntities))
+                ) && 
+                (
                     this.Diagnostics == input.Diagnostics ||
                     this.Diagnostics != null &&
                     input.Diagnostics != null &&
@@ -243,6 +257,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.Limits != null)
                 {
                     hashCode = (hashCode * 59) + this.Limits.GetHashCode();
+                }
+                if (this.DynamicEntities != null)
+                {
+                    hashCode = (hashCode * 59) + this.DynamicEntities.GetHashCode();
                 }
                 if (this.Diagnostics != null)
                 {
