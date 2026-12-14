@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **Tariffs** | [**List&lt;TariffModel&gt;**](TariffModel.md) |  | [optional] 
 **CarrierTariffs** | [**List&lt;TariffModel&gt;**](TariffModel.md) |  | [optional] 
 **ExternalReference** | **string** |  | [optional] 
+**Customs** | [**CustomsDetailsModel**](CustomsDetailsModel.md) |  | [optional] 
 **Addon** | **Dictionary&lt;string, Object&gt;** |  | [optional] 
 **Id** | **Guid** |  | [optional] 
 **IsDeleted** | **bool** |  | [optional] 

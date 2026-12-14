@@ -14,6 +14,7 @@ All URIs are relative to *https://dev-oxs.simplic.io/contact-api/v1*
 | [**Post**](ContactClient.md#contactpost) | **POST** /Contact |  |
 | [**Reindex**](ContactClient.md#contactreindexpost) | **POST** /Contact/reindex |  |
 | [**ResolveGeoLocations**](ContactClient.md#contactresolvegeolocationspost) | **POST** /Contact/resolve-geo-locations |  |
+| [**SearchCustoms**](ContactClient.md#contactsearchcustomsget) | **GET** /Contact/search-customs |  |
 | [**Search**](ContactClient.md#contactsearchget) | **GET** /Contact/search |  |
 
 <a id="contactgetbyexternalreferenceget"></a>
@@ -1000,6 +1001,124 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **401** | Unauthorized |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Not Found |  -  |
+| **409** | Conflict |  -  |
+| **422** | Unprocessable Content |  -  |
+| **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="contactsearchcustomsget"></a>
+# **SearchCustoms**
+> List&lt;ContactModel&gt; SearchCustoms (CustomsContactType? type = null, string? customsOfficeCode = null, string? eoriNumber = null, string? customsRegistrationNumber = null, string? customsBrokerLicenseNumber = null, string? identifierType = null, string? identifierValue = null, CustomsOfficeRole? officeRole = null, int? skip = null, int? limit = null)
+
+
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+
+using Simplic.OxS.SDK.Contact;
+
+namespace Example
+{
+    public class SearchCustomsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://dev-oxs.simplic.io/contact-api/v1";
+            // Configure API key authorization: ApiKey
+            config.AddApiKey("x-api-key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("x-api-key", "Bearer");
+            // Configure Bearer token for authorization: Bearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new ContactClient(config);
+            var type = new CustomsContactType?(); // CustomsContactType? |  (optional) 
+            var customsOfficeCode = "customsOfficeCode_example";  // string? |  (optional) 
+            var eoriNumber = "eoriNumber_example";  // string? |  (optional) 
+            var customsRegistrationNumber = "customsRegistrationNumber_example";  // string? |  (optional) 
+            var customsBrokerLicenseNumber = "customsBrokerLicenseNumber_example";  // string? |  (optional) 
+            var identifierType = "identifierType_example";  // string? |  (optional) 
+            var identifierValue = "identifierValue_example";  // string? |  (optional) 
+            var officeRole = new CustomsOfficeRole?(); // CustomsOfficeRole? |  (optional) 
+            var skip = 0;  // int? |  (optional)  (default to 0)
+            var limit = 100;  // int? |  (optional)  (default to 100)
+
+            try
+            {
+                List<ContactModel> result = apiInstance.SearchCustoms(type, customsOfficeCode, eoriNumber, customsRegistrationNumber, customsBrokerLicenseNumber, identifierType, identifierValue, officeRole, skip, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ContactClient.SearchCustoms: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SearchCustomsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    ApiResponse<List<ContactModel>> response = apiInstance.SearchCustomsWithHttpInfo(type, customsOfficeCode, eoriNumber, customsRegistrationNumber, customsBrokerLicenseNumber, identifierType, identifierValue, officeRole, skip, limit);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ContactClient.SearchCustomsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **type** | [**CustomsContactType?**](CustomsContactType?.md) |  | [optional]  |
+| **customsOfficeCode** | **string?** |  | [optional]  |
+| **eoriNumber** | **string?** |  | [optional]  |
+| **customsRegistrationNumber** | **string?** |  | [optional]  |
+| **customsBrokerLicenseNumber** | **string?** |  | [optional]  |
+| **identifierType** | **string?** |  | [optional]  |
+| **identifierValue** | **string?** |  | [optional]  |
+| **officeRole** | [**CustomsOfficeRole?**](CustomsOfficeRole?.md) |  | [optional]  |
+| **skip** | **int?** |  | [optional] [default to 0] |
+| **limit** | **int?** |  | [optional] [default to 100] |
+
+### Return type
+
+[**List&lt;ContactModel&gt;**](ContactModel.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: text/plain, application/json, text/json, application/problem+json
 
 

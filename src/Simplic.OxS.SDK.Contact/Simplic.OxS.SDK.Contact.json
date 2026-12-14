@@ -2821,6 +2821,210 @@
                 }
             }
         },
+        "/Contact/search-customs": {
+            "get": {
+                "tags": [
+                    "Contact"
+                ],
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/CustomsContactType"
+                        }
+                    },
+                    {
+                        "name": "customsOfficeCode",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "eoriNumber",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "customsRegistrationNumber",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "customsBrokerLicenseNumber",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "identifierType",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "identifierValue",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "officeRole",
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/CustomsOfficeRole"
+                        }
+                    },
+                    {
+                        "name": "skip",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContactModel"
+                                    }
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContactModel"
+                                    }
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ContactModel"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            },
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            },
+                            "text/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/ContactMap/get-by-location": {
             "get": {
                 "tags": [
@@ -6621,6 +6825,14 @@
                 },
                 "additionalProperties": false
             },
+            "AeoStatus": {
+                "enum": [
+                    "aeoc",
+                    "aeos",
+                    "aeof"
+                ],
+                "type": "string"
+            },
             "ClosedDayModel": {
                 "type": "object",
                 "properties": {
@@ -6735,6 +6947,9 @@
                     "externalReference": {
                         "type": "string",
                         "nullable": true
+                    },
+                    "customs": {
+                        "$ref": "#/components/schemas/CustomsDetailsModel"
                     },
                     "addon": {
                         "type": "object",
@@ -7031,6 +7246,9 @@
                         "type": "string",
                         "nullable": true
                     },
+                    "customs": {
+                        "$ref": "#/components/schemas/CustomsDetailsModel"
+                    },
                     "addon": {
                         "type": "object",
                         "additionalProperties": {
@@ -7069,6 +7287,165 @@
                     }
                 },
                 "additionalProperties": false
+            },
+            "CustomsAuthorizationModel": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "authorizationNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "issuingCountryCode": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "issuingAuthority": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "validFrom": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "validUntil": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
+            "CustomsContactType": {
+                "enum": [
+                    "customsOffice",
+                    "customsBroker",
+                    "customsAuthority",
+                    "other"
+                ],
+                "type": "string"
+            },
+            "CustomsDetailsModel": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "$ref": "#/components/schemas/CustomsContactType"
+                    },
+                    "customsOfficeCode": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "eoriNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "branchNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "customsRegistrationNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "customsBrokerLicenseNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "customsLocationCode": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "customsAccountNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "aeoAuthorizationNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "aeoStatus": {
+                        "$ref": "#/components/schemas/AeoStatus"
+                    },
+                    "rexNumber": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tcuin": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "officeRoles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CustomsOfficeRole"
+                        },
+                        "nullable": true
+                    },
+                    "authorizations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CustomsAuthorizationModel"
+                        },
+                        "nullable": true
+                    },
+                    "additionalIdentifiers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CustomsIdentifierModel"
+                        },
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
+            "CustomsIdentifierModel": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "value": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "issuingCountryCode": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "issuingAuthority": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "validFrom": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "validUntil": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
+            "CustomsOfficeRole": {
+                "enum": [
+                    "departure",
+                    "destination",
+                    "transit",
+                    "entry",
+                    "exit",
+                    "export",
+                    "import",
+                    "other"
+                ],
+                "type": "string"
             },
             "DayOfWeek": {
                 "enum": [
@@ -9563,6 +9940,9 @@
                     "externalReference": {
                         "type": "string",
                         "nullable": true
+                    },
+                    "customs": {
+                        "$ref": "#/components/schemas/CustomsDetailsModel"
                     },
                     "addon": {
                         "type": "object",
