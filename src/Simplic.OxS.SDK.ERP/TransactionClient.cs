@@ -686,6 +686,45 @@ public interface ITransactionClient
 
 
     /// <summary>
+    /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+    /// </summary>
+    /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+    /// <param name="id">The transaction ID.</param>
+    /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+    /// <returns>TransactionModel</returns>
+    TransactionModel Type(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?));
+
+    /// <summary>
+    /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+    /// </summary>
+    /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+    /// <param name="id">The transaction ID.</param>
+    /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+    /// <returns>ApiResponse of TransactionModel</returns>
+    ApiResponse<TransactionModel> TypeWithHttpInfo(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?));
+        
+    /// <summary>
+    /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+    /// </summary>
+    /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+    /// <param name="id">The transaction ID.</param>
+    /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+    /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+    /// <returns>Task of TransactionModel</returns>
+    Task<TransactionModel> TypeAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), CancellationToken cancellationToken = default(CancellationToken));
+
+    /// <summary>
+    /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+    /// </summary>
+    /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+    /// <param name="id">The transaction ID.</param>
+    /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+    /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+    /// <returns>Task of ApiResponse (TransactionModel)</returns>
+    Task<ApiResponse<TransactionModel>> TypeWithHttpInfoAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), CancellationToken cancellationToken = default(CancellationToken));
+
+
+    /// <summary>
     /// Creates a new transaction. 
     /// </summary>
     /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
@@ -2230,6 +2269,83 @@ public interface ITransactionClient
             }
         }    
         /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <returns>TransactionModel</returns>
+        public TransactionModel Type(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?))
+        {
+            try
+            {
+                return _internalClient.Type(id, updateTransactionTypeSnapshotRequest);
+            }
+            catch (ApiException e)
+            {
+                throw new ApiException(e.ErrorCode, FormatErrorMessage(e.Message, e.ErrorCode), e.ErrorContent, e.Headers);
+            }
+        }
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <returns>ApiResponse of TransactionModel</returns>
+        public Simplic.OxS.SDK.ApiResponse<TransactionModel> TypeWithHttpInfo(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?))
+        {
+            try
+            {
+                return _internalClient.TypeWithHttpInfo(id, updateTransactionTypeSnapshotRequest);
+            }
+            catch (ApiException e)
+            {
+                throw new ApiException(e.ErrorCode, FormatErrorMessage(e.Message, e.ErrorCode), e.ErrorContent, e.Headers);
+            }
+        } 
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TransactionModel</returns>
+        public System.Threading.Tasks.Task<TransactionModel> TypeAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            try
+            {
+                return _internalClient.TypeAsync(id, updateTransactionTypeSnapshotRequest, cancellationToken: cancellationToken);
+            }
+            catch (ApiException e)
+            {
+                throw new ApiException(e.ErrorCode, FormatErrorMessage(e.Message, e.ErrorCode), e.ErrorContent, e.Headers);
+            }
+        }
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TransactionModel)</returns>
+        public System.Threading.Tasks.Task<Simplic.OxS.SDK.ApiResponse<TransactionModel>> TypeWithHttpInfoAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            try
+            {
+                return _internalClient.TypeWithHttpInfoAsync(id, updateTransactionTypeSnapshotRequest, cancellationToken: cancellationToken);
+            }
+            catch (ApiException e)
+            {
+                throw new ApiException(e.ErrorCode, FormatErrorMessage(e.Message, e.ErrorCode), e.ErrorContent, e.Headers);
+            }
+        }    
+        /// <summary>
         /// Creates a new transaction. 
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
@@ -2903,6 +3019,28 @@ public interface ITransactionClient
         /// <returns>ApiResponse of TransactionResultModel</returns>
         ApiResponse<TransactionResultModel> TransferToAccountingWithHttpInfo(Guid id, int operationIndex = 0);
         /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>TransactionModel</returns>
+        TransactionModel Type(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0);
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of TransactionModel</returns>
+        ApiResponse<TransactionModel> TypeWithHttpInfo(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0);
+        /// <summary>
         /// Creates a new transaction.
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
@@ -3449,6 +3587,33 @@ public interface ITransactionClient
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TransactionResultModel)</returns>
         System.Threading.Tasks.Task<ApiResponse<TransactionResultModel>> TransferToAccountingWithHttpInfoAsync(Guid id, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TransactionModel</returns>
+        System.Threading.Tasks.Task<TransactionModel> TypeAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TransactionModel)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TransactionModel>> TypeWithHttpInfoAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Creates a new transaction.
         /// </summary>
@@ -6648,6 +6813,178 @@ public interface ITransactionClient
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("TransactionIdTransferToAccountingPatch", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>TransactionModel</returns>
+        public TransactionModel Type(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0)
+        {
+            Simplic.OxS.SDK.ApiResponse<TransactionModel> localVarResponse = TypeWithHttpInfo(id, updateTransactionTypeSnapshotRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of TransactionModel</returns>
+        public Simplic.OxS.SDK.ApiResponse<TransactionModel> TypeWithHttpInfo(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0)
+        {
+            Simplic.OxS.SDK.RequestOptions localVarRequestOptions = new Simplic.OxS.SDK.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Simplic.OxS.SDK.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Simplic.OxS.SDK.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("id", Simplic.OxS.SDK.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = updateTransactionTypeSnapshotRequest;
+
+            localVarRequestOptions.Operation = "TransactionClient.TransactionIdTypePatch";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (ApiKey) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-api-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", this.Configuration.GetApiKeyWithPrefix("x-api-key"));
+            }
+            // authentication (Bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<TransactionModel>("/Transaction/{id}/type", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TransactionIdTypePatch", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TransactionModel</returns>
+        public async System.Threading.Tasks.Task<TransactionModel> TypeAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            Simplic.OxS.SDK.ApiResponse<TransactionModel> localVarResponse = await TypeWithHttpInfoAsync(id, updateTransactionTypeSnapshotRequest, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. 
+        /// </summary>
+        /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">The transaction ID.</param>
+        /// <param name="updateTransactionTypeSnapshotRequest"> (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TransactionModel)</returns>
+        public async System.Threading.Tasks.Task<Simplic.OxS.SDK.ApiResponse<TransactionModel>> TypeWithHttpInfoAsync(Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = default(UpdateTransactionTypeSnapshotRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+
+            Simplic.OxS.SDK.RequestOptions localVarRequestOptions = new Simplic.OxS.SDK.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Simplic.OxS.SDK.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Simplic.OxS.SDK.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("id", Simplic.OxS.SDK.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = updateTransactionTypeSnapshotRequest;
+
+            localVarRequestOptions.Operation = "TransactionClient.TransactionIdTypePatch";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (ApiKey) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-api-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", this.Configuration.GetApiKeyWithPrefix("x-api-key"));
+            }
+            // authentication (Bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<TransactionModel>("/Transaction/{id}/type", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TransactionIdTypePatch", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

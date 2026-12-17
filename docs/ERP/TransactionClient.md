@@ -22,6 +22,7 @@ All URIs are relative to *https://dev-oxs.simplic.io/erp-api/v1*
 | [**RevertToDraft**](TransactionClient.md#transactionidreverttodraftpatch) | **PATCH** /Transaction/{id}/revert-to-draft | Reverts a non-draft transaction back to draft state. |
 | [**RevertTransferToAccounting**](TransactionClient.md#transactionidreverttransfertoaccountingpatch) | **PATCH** /Transaction/{id}/revert-transfer-to-accounting | Reverts the transferred to accounting state of a transaction. |
 | [**TransferToAccounting**](TransactionClient.md#transactionidtransfertoaccountingpatch) | **PATCH** /Transaction/{id}/transfer-to-accounting | Marks a transaction as transferred to accounting. |
+| [**Type**](TransactionClient.md#transactionidtypepatch) | **PATCH** /Transaction/{id}/type | Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions. |
 | [**Post**](TransactionClient.md#transactionpost) | **POST** /Transaction | Creates a new transaction. |
 | [**Preview**](TransactionClient.md#transactionpreviewpost) | **POST** /Transaction/preview | Validates and creates a preview for a transaction. |
 | [**Print**](TransactionClient.md#transactionprintidpatch) | **PATCH** /Transaction/print/{id} | Prints a transaction by rendering its report, uploading it to the CDN and creating a linked document entry. |
@@ -1858,6 +1859,110 @@ catch (ApiException e)
 | **401** | Unauthorized |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
+| **409** | Conflict |  -  |
+| **422** | Unprocessable Content |  -  |
+| **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="transactionidtypepatch"></a>
+# **Type**
+> TransactionModel Type (Guid id, UpdateTransactionTypeSnapshotRequest? updateTransactionTypeSnapshotRequest = null)
+
+Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+
+using Simplic.OxS.SDK.ERP;
+
+namespace Example
+{
+    public class TypeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://dev-oxs.simplic.io/erp-api/v1";
+            // Configure API key authorization: ApiKey
+            config.AddApiKey("x-api-key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("x-api-key", "Bearer");
+            // Configure Bearer token for authorization: Bearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            var apiInstance = new TransactionClient(config);
+            var id = "id_example";  // Guid | The transaction ID.
+            var updateTransactionTypeSnapshotRequest = new UpdateTransactionTypeSnapshotRequest?(); // UpdateTransactionTypeSnapshotRequest? |  (optional) 
+
+            try
+            {
+                // Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+                TransactionModel result = apiInstance.Type(id, updateTransactionTypeSnapshotRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling TransactionClient.Type: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the TypeWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Replaces the type/subtype snapshot of a transaction with the current transaction type definition.  Only the type snapshot is changed. Intended for transactions that cannot be patched regularly, e.g. cancellation transactions.
+    ApiResponse<TransactionModel> response = apiInstance.TypeWithHttpInfo(id, updateTransactionTypeSnapshotRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling TransactionClient.TypeWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **Guid** | The transaction ID. |  |
+| **updateTransactionTypeSnapshotRequest** | [**UpdateTransactionTypeSnapshotRequest?**](UpdateTransactionTypeSnapshotRequest?.md) |  | [optional]  |
+
+### Return type
+
+[**TransactionModel**](TransactionModel.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **401** | Unauthorized |  -  |
+| **403** | Forbidden |  -  |
 | **409** | Conflict |  -  |
 | **422** | Unprocessable Content |  -  |
 | **500** | Internal Server Error |  -  |
