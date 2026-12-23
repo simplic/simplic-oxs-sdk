@@ -44,7 +44,6 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="sepaMandateReference">Gets or sets the SEPA mandate reference..</param>
         /// <param name="type">Gets or sets the personal account type. (creditor / debitor).</param>
         /// <param name="creditLimit">creditLimit.</param>
-        /// <param name="bankAccounts">Gets or sets the bank accounts..</param>
         /// <param name="eInvoiceType">Gets or sets the e-invoice type as open text (e.g. PDF, XML)..</param>
         /// <param name="addressContactIds">addressContactIds.</param>
         /// <param name="saleTermsOfPaymentId">Gets or sets the id of the sale terms of payment..</param>
@@ -52,7 +51,8 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="taxGroupId">Gets or sets the id of the tax group..</param>
         /// <param name="paymentMethodId">Gets or sets the id of the payment method..</param>
         /// <param name="personalAccountGroupId">Gets or sets the id of the personal account group..</param>
-        public UpdatePersonalAccountRequest(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string eInvoiceType = default(string), List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?))
+        /// <param name="bankAccounts">Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them..</param>
+        public UpdatePersonalAccountRequest(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), string eInvoiceType = default(string), List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>))
         {
             this.Id = id;
             this.Number = number;
@@ -62,7 +62,6 @@ namespace Simplic.OxS.SDK.ERP
             this.SepaMandateReference = sepaMandateReference;
             this.Type = type;
             this.CreditLimit = creditLimit;
-            this.BankAccounts = bankAccounts;
             this.EInvoiceType = eInvoiceType;
             this.AddressContactIds = addressContactIds;
             this.SaleTermsOfPaymentId = saleTermsOfPaymentId;
@@ -70,6 +69,7 @@ namespace Simplic.OxS.SDK.ERP
             this.TaxGroupId = taxGroupId;
             this.PaymentMethodId = paymentMethodId;
             this.PersonalAccountGroupId = personalAccountGroupId;
+            this.BankAccounts = bankAccounts;
         }
 
         /// <summary>
@@ -128,13 +128,6 @@ namespace Simplic.OxS.SDK.ERP
         public CreditLimitModel CreditLimit { get; set; }
 
         /// <summary>
-        /// Gets or sets the bank accounts.
-        /// </summary>
-        /// <value>Gets or sets the bank accounts.</value>
-        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
-        public List<BankAccountModel> BankAccounts { get; set; }
-
-        /// <summary>
         /// Gets or sets the e-invoice type as open text (e.g. PDF, XML).
         /// </summary>
         /// <value>Gets or sets the e-invoice type as open text (e.g. PDF, XML).</value>
@@ -183,6 +176,13 @@ namespace Simplic.OxS.SDK.ERP
         public Guid? PersonalAccountGroupId { get; set; }
 
         /// <summary>
+        /// Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them.
+        /// </summary>
+        /// <value>Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them.</value>
+        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
+        public List<BankAccountModel> BankAccounts { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -198,7 +198,6 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  SepaMandateReference: ").Append(SepaMandateReference).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  CreditLimit: ").Append(CreditLimit).Append("\n");
-            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("  EInvoiceType: ").Append(EInvoiceType).Append("\n");
             sb.Append("  AddressContactIds: ").Append(AddressContactIds).Append("\n");
             sb.Append("  SaleTermsOfPaymentId: ").Append(SaleTermsOfPaymentId).Append("\n");
@@ -206,6 +205,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  TaxGroupId: ").Append(TaxGroupId).Append("\n");
             sb.Append("  PaymentMethodId: ").Append(PaymentMethodId).Append("\n");
             sb.Append("  PersonalAccountGroupId: ").Append(PersonalAccountGroupId).Append("\n");
+            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -281,12 +281,6 @@ namespace Simplic.OxS.SDK.ERP
                     this.CreditLimit.Equals(input.CreditLimit))
                 ) && 
                 (
-                    this.BankAccounts == input.BankAccounts ||
-                    this.BankAccounts != null &&
-                    input.BankAccounts != null &&
-                    this.BankAccounts.SequenceEqual(input.BankAccounts)
-                ) && 
-                (
                     this.EInvoiceType == input.EInvoiceType ||
                     (this.EInvoiceType != null &&
                     this.EInvoiceType.Equals(input.EInvoiceType))
@@ -321,6 +315,12 @@ namespace Simplic.OxS.SDK.ERP
                     this.PersonalAccountGroupId == input.PersonalAccountGroupId ||
                     (this.PersonalAccountGroupId != null &&
                     this.PersonalAccountGroupId.Equals(input.PersonalAccountGroupId))
+                ) && 
+                (
+                    this.BankAccounts == input.BankAccounts ||
+                    this.BankAccounts != null &&
+                    input.BankAccounts != null &&
+                    this.BankAccounts.SequenceEqual(input.BankAccounts)
                 );
         }
 
@@ -362,10 +362,6 @@ namespace Simplic.OxS.SDK.ERP
                 {
                     hashCode = (hashCode * 59) + this.CreditLimit.GetHashCode();
                 }
-                if (this.BankAccounts != null)
-                {
-                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
-                }
                 if (this.EInvoiceType != null)
                 {
                     hashCode = (hashCode * 59) + this.EInvoiceType.GetHashCode();
@@ -393,6 +389,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.PersonalAccountGroupId != null)
                 {
                     hashCode = (hashCode * 59) + this.PersonalAccountGroupId.GetHashCode();
+                }
+                if (this.BankAccounts != null)
+                {
+                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
                 }
                 return hashCode;
             }

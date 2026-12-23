@@ -80,8 +80,9 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="dueDateMode">dueDateMode.</param>
         /// <param name="transactionNumberDateSource">transactionNumberDateSource.</param>
         /// <param name="exportCostQuantity">exportCostQuantity.</param>
+        /// <param name="disableElectronicInvoiceCreation">Gets or sets whether the creation of an electronic invoice (XRechnung XML) on print is disabled.  By default (&#x60;false&#x60;) an electronic invoice is created for each printed transaction..</param>
         /// <param name="isDeleted">Gets or sets the IsDeleted flag..</param>
-        public TransactionSubtypeModel(Guid id = default(Guid), string code = default(string), TransactionSubtypeReportModel report = default(TransactionSubtypeReportModel), TransactionSequenceNumberRangeModel sequenceNumberRange = default(TransactionSequenceNumberRangeModel), TransactionSubtypeOutputQueueModel outputQueue = default(TransactionSubtypeOutputQueueModel), TransactionSubtypeCancellationTransactionType cancellationTransactionType = default(TransactionSubtypeCancellationTransactionType), int number = default(int), string name = default(string), string documentTitleTemplate = default(string), TransactionSubtypeArchiveMode? archiveMode = default(TransactionSubtypeArchiveMode?), string barcodeTemplate = default(string), bool useNumberReservation = default(bool), string customField2Template = default(string), string customField1Template = default(string), string bookingTextTemplate = default(string), bool summarizeBookings = default(bool), string accountingExportGroup = default(string), DueDateMode? dueDateMode = default(DueDateMode?), TransactionNumberDateSourceType? transactionNumberDateSource = default(TransactionNumberDateSourceType?), ExportCostQuantityType? exportCostQuantity = default(ExportCostQuantityType?), bool isDeleted = default(bool))
+        public TransactionSubtypeModel(Guid id = default(Guid), string code = default(string), TransactionSubtypeReportModel report = default(TransactionSubtypeReportModel), TransactionSequenceNumberRangeModel sequenceNumberRange = default(TransactionSequenceNumberRangeModel), TransactionSubtypeOutputQueueModel outputQueue = default(TransactionSubtypeOutputQueueModel), TransactionSubtypeCancellationTransactionType cancellationTransactionType = default(TransactionSubtypeCancellationTransactionType), int number = default(int), string name = default(string), string documentTitleTemplate = default(string), TransactionSubtypeArchiveMode? archiveMode = default(TransactionSubtypeArchiveMode?), string barcodeTemplate = default(string), bool useNumberReservation = default(bool), string customField2Template = default(string), string customField1Template = default(string), string bookingTextTemplate = default(string), bool summarizeBookings = default(bool), string accountingExportGroup = default(string), DueDateMode? dueDateMode = default(DueDateMode?), TransactionNumberDateSourceType? transactionNumberDateSource = default(TransactionNumberDateSourceType?), ExportCostQuantityType? exportCostQuantity = default(ExportCostQuantityType?), bool disableElectronicInvoiceCreation = default(bool), bool isDeleted = default(bool))
         {
             this.Id = id;
             this.Code = code;
@@ -103,6 +104,7 @@ namespace Simplic.OxS.SDK.ERP
             this.DueDateMode = dueDateMode;
             this.TransactionNumberDateSource = transactionNumberDateSource;
             this.ExportCostQuantity = exportCostQuantity;
+            this.DisableElectronicInvoiceCreation = disableElectronicInvoiceCreation;
             this.IsDeleted = isDeleted;
         }
 
@@ -215,6 +217,13 @@ namespace Simplic.OxS.SDK.ERP
         public string AccountingExportGroup { get; set; }
 
         /// <summary>
+        /// Gets or sets whether the creation of an electronic invoice (XRechnung XML) on print is disabled.  By default (&#x60;false&#x60;) an electronic invoice is created for each printed transaction.
+        /// </summary>
+        /// <value>Gets or sets whether the creation of an electronic invoice (XRechnung XML) on print is disabled.  By default (&#x60;false&#x60;) an electronic invoice is created for each printed transaction.</value>
+        [DataMember(Name = "disableElectronicInvoiceCreation", EmitDefaultValue = true)]
+        public bool DisableElectronicInvoiceCreation { get; set; }
+
+        /// <summary>
         /// Gets or sets the IsDeleted flag.
         /// </summary>
         /// <value>Gets or sets the IsDeleted flag.</value>
@@ -249,6 +258,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  DueDateMode: ").Append(DueDateMode).Append("\n");
             sb.Append("  TransactionNumberDateSource: ").Append(TransactionNumberDateSource).Append("\n");
             sb.Append("  ExportCostQuantity: ").Append(ExportCostQuantity).Append("\n");
+            sb.Append("  DisableElectronicInvoiceCreation: ").Append(DisableElectronicInvoiceCreation).Append("\n");
             sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -379,6 +389,10 @@ namespace Simplic.OxS.SDK.ERP
                     this.ExportCostQuantity.Equals(input.ExportCostQuantity)
                 ) && 
                 (
+                    this.DisableElectronicInvoiceCreation == input.DisableElectronicInvoiceCreation ||
+                    this.DisableElectronicInvoiceCreation.Equals(input.DisableElectronicInvoiceCreation)
+                ) && 
+                (
                     this.IsDeleted == input.IsDeleted ||
                     this.IsDeleted.Equals(input.IsDeleted)
                 );
@@ -452,6 +466,7 @@ namespace Simplic.OxS.SDK.ERP
                 hashCode = (hashCode * 59) + this.DueDateMode.GetHashCode();
                 hashCode = (hashCode * 59) + this.TransactionNumberDateSource.GetHashCode();
                 hashCode = (hashCode * 59) + this.ExportCostQuantity.GetHashCode();
+                hashCode = (hashCode * 59) + this.DisableElectronicInvoiceCreation.GetHashCode();
                 hashCode = (hashCode * 59) + this.IsDeleted.GetHashCode();
                 return hashCode;
             }

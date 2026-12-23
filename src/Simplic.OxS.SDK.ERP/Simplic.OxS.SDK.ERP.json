@@ -19191,6 +19191,30 @@
                 "additionalProperties": false,
                 "description": "Represents the result model for distributing a set of billing lines to existing draft transactions."
             },
+            "DraftConvertInformationModel": {
+                "type": "object",
+                "properties": {
+                    "wasConverted": {
+                        "type": "boolean",
+                        "description": "Gets or sets a value indicating whether this transaction is currently the result of a draft conversion."
+                    },
+                    "convertedDraftType": {
+                        "$ref": "#/components/schemas/TransactionTransactionTypeModel"
+                    },
+                    "draftSequenceNumber": {
+                        "type": "string",
+                        "description": "Gets or sets the sequence number of the draft transaction before converting the draft to a regular transaction.",
+                        "nullable": true
+                    },
+                    "convertedDraftSequenceNumber": {
+                        "type": "string",
+                        "description": "Gets or sets the sequence number after converting the draft to a regular transaction.\nThis number is reused when converting the same draft again after reverting.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the shared model for Simplic.OxS.ERP.DraftConvertInformation."
+            },
             "DraftTransactionsResultModel": {
                 "type": "object",
                 "properties": {
@@ -22827,14 +22851,6 @@
                     "creditLimit": {
                         "$ref": "#/components/schemas/CreditLimitModel"
                     },
-                    "bankAccounts": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/BankAccountModel"
-                        },
-                        "description": "Gets or sets the bank accounts.",
-                        "nullable": true
-                    },
                     "eInvoiceType": {
                         "type": "string",
                         "description": "Gets or sets the e-invoice type as open text (e.g. PDF, XML).",
@@ -22861,6 +22877,14 @@
                             "$ref": "#/components/schemas/PersonalAccountAddressModel"
                         },
                         "description": "Gets or sets the addresses.\n\nA personal account can contain multiple addresses.",
+                        "nullable": true
+                    },
+                    "bankAccounts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BankAccountModel"
+                        },
+                        "description": "Gets or sets the bank accounts.",
                         "nullable": true
                     },
                     "createDateTime": {
@@ -24798,6 +24822,59 @@
                 "additionalProperties": false,
                 "description": "Represents the shared model for the result of validating a transaction for editability."
             },
+            "TransactionElectronicInvoiceModel": {
+                "type": "object",
+                "properties": {
+                    "blobId": {
+                        "type": "string",
+                        "description": "Gets or sets the CDN blob ID of the XML.",
+                        "format": "uuid"
+                    },
+                    "fileName": {
+                        "type": "string",
+                        "description": "Gets or sets the file name.",
+                        "nullable": true
+                    },
+                    "documentId": {
+                        "type": "string",
+                        "description": "Gets or sets the document ID the electronic invoice belongs to.",
+                        "format": "uuid"
+                    },
+                    "createDateTime": {
+                        "type": "string",
+                        "description": "Gets or sets the creation time.",
+                        "format": "date-time"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the shared model for the electronic invoice (XRechnung XML) created when a transaction is printed."
+            },
+            "TransactionElectronicInvoiceValidationResultModel": {
+                "type": "object",
+                "properties": {
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LocalizableErrorModel"
+                        },
+                        "description": "Gets or sets the list of validation errors.",
+                        "nullable": true
+                    },
+                    "isValid": {
+                        "type": "boolean",
+                        "description": "Gets or sets whether the transaction is valid for electronic invoice creation.\n\nnull = not validated yet",
+                        "nullable": true
+                    },
+                    "validationDateTime": {
+                        "type": "string",
+                        "description": "Gets or sets the point in time the validation was executed.",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the shared model for the result of validating a transaction for electronic invoice creation."
+            },
             "TransactionGeneralLedgerAccountGroupModel": {
                 "type": "object",
                 "properties": {
@@ -25663,6 +25740,9 @@
                     "validationResult": {
                         "$ref": "#/components/schemas/TransactionValidationResultModel"
                     },
+                    "electronicInvoiceValidationResult": {
+                        "$ref": "#/components/schemas/TransactionElectronicInvoiceValidationResultModel"
+                    },
                     "editableResult": {
                         "$ref": "#/components/schemas/TransactionEditableResultModel"
                     },
@@ -25693,6 +25773,18 @@
                         "description": "Gets or sets the date until which a cash discount is applicable.",
                         "format": "date-time",
                         "nullable": true
+                    },
+                    "draftConvertInformation": {
+                        "$ref": "#/components/schemas/DraftConvertInformationModel"
+                    },
+                    "cancelledTransactionId": {
+                        "type": "string",
+                        "description": "Gets or sets the ID of the transaction this transaction cancels.\n\nOnly set for cancellation transactions.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "electronicInvoice": {
+                        "$ref": "#/components/schemas/TransactionElectronicInvoiceModel"
                     },
                     "createDateTime": {
                         "type": "string",
@@ -26010,6 +26102,10 @@
                     "exportCostQuantity": {
                         "$ref": "#/components/schemas/ExportCostQuantityType"
                     },
+                    "disableElectronicInvoiceCreation": {
+                        "type": "boolean",
+                        "description": "Gets or sets whether the creation of an electronic invoice (XRechnung XML) on print is disabled.\n\nBy default (`false`) an electronic invoice is created for each printed transaction."
+                    },
                     "isDeleted": {
                         "type": "boolean",
                         "description": "Gets or sets the IsDeleted flag."
@@ -26179,6 +26275,11 @@
                     },
                     "exportCostQuantity": {
                         "$ref": "#/components/schemas/ExportCostQuantityType"
+                    },
+                    "disableElectronicInvoiceCreation": {
+                        "type": "boolean",
+                        "description": "Gets or sets whether the creation of an electronic invoice (XRechnung XML) on print is disabled.\n\nBy default (`false`) an electronic invoice is created for each printed transaction.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false,
@@ -26830,14 +26931,6 @@
                     "creditLimit": {
                         "$ref": "#/components/schemas/CreditLimitModel"
                     },
-                    "bankAccounts": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/BankAccountModel"
-                        },
-                        "description": "Gets or sets the bank accounts.",
-                        "nullable": true
-                    },
                     "eInvoiceType": {
                         "type": "string",
                         "description": "Gets or sets the e-invoice type as open text (e.g. PDF, XML).",
@@ -26879,6 +26972,14 @@
                         "type": "string",
                         "description": "Gets or sets the id of the personal account group.",
                         "format": "uuid",
+                        "nullable": true
+                    },
+                    "bankAccounts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BankAccountModel"
+                        },
+                        "description": "Gets or sets the bank accounts.\n\n`null` (omitted) keeps the stored bank accounts; an empty list clears them.",
                         "nullable": true
                     }
                 },

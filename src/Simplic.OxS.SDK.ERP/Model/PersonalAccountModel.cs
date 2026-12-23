@@ -44,7 +44,6 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="sepaMandateReference">Gets or sets the SEPA mandate reference..</param>
         /// <param name="type">Gets or sets the personal account type. (creditor / debitor).</param>
         /// <param name="creditLimit">creditLimit.</param>
-        /// <param name="bankAccounts">Gets or sets the bank accounts..</param>
         /// <param name="eInvoiceType">Gets or sets the e-invoice type as open text (e.g. PDF, XML)..</param>
         /// <param name="saleTermsOfPayment">saleTermsOfPayment.</param>
         /// <param name="purchaseTermsOfPayment">purchaseTermsOfPayment.</param>
@@ -52,13 +51,14 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="paymentMethod">paymentMethod.</param>
         /// <param name="personalAccountGroup">personalAccountGroup.</param>
         /// <param name="addresses">Gets or sets the addresses.  A personal account can contain multiple addresses..</param>
+        /// <param name="bankAccounts">Gets or sets the bank accounts..</param>
         /// <param name="createDateTime">Gets or sets the create date time..</param>
         /// <param name="createUserId">Gets or sets the create user id..</param>
         /// <param name="createUserName">Gets or sets the create user name..</param>
         /// <param name="updateDateTime">Gets or sets the update date time..</param>
         /// <param name="updateUserId">Gets or sets the update user id..</param>
         /// <param name="updateUserName">Gets or sets the udate user name..</param>
-        public PersonalAccountModel(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string eInvoiceType = default(string), TermsOfPaymentModel saleTermsOfPayment = default(TermsOfPaymentModel), TermsOfPaymentModel purchaseTermsOfPayment = default(TermsOfPaymentModel), TaxGroupModel taxGroup = default(TaxGroupModel), PaymentMethodSubsetModel paymentMethod = default(PaymentMethodSubsetModel), PersonalAccountGroupSubsetModel personalAccountGroup = default(PersonalAccountGroupSubsetModel), List<PersonalAccountAddressModel> addresses = default(List<PersonalAccountAddressModel>), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
+        public PersonalAccountModel(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), string eInvoiceType = default(string), TermsOfPaymentModel saleTermsOfPayment = default(TermsOfPaymentModel), TermsOfPaymentModel purchaseTermsOfPayment = default(TermsOfPaymentModel), TaxGroupModel taxGroup = default(TaxGroupModel), PaymentMethodSubsetModel paymentMethod = default(PaymentMethodSubsetModel), PersonalAccountGroupSubsetModel personalAccountGroup = default(PersonalAccountGroupSubsetModel), List<PersonalAccountAddressModel> addresses = default(List<PersonalAccountAddressModel>), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
         {
             this.Id = id;
             this.Number = number;
@@ -68,7 +68,6 @@ namespace Simplic.OxS.SDK.ERP
             this.SepaMandateReference = sepaMandateReference;
             this.Type = type;
             this.CreditLimit = creditLimit;
-            this.BankAccounts = bankAccounts;
             this.EInvoiceType = eInvoiceType;
             this.SaleTermsOfPayment = saleTermsOfPayment;
             this.PurchaseTermsOfPayment = purchaseTermsOfPayment;
@@ -76,6 +75,7 @@ namespace Simplic.OxS.SDK.ERP
             this.PaymentMethod = paymentMethod;
             this.PersonalAccountGroup = personalAccountGroup;
             this.Addresses = addresses;
+            this.BankAccounts = bankAccounts;
             this.CreateDateTime = createDateTime;
             this.CreateUserId = createUserId;
             this.CreateUserName = createUserName;
@@ -140,13 +140,6 @@ namespace Simplic.OxS.SDK.ERP
         public CreditLimitModel CreditLimit { get; set; }
 
         /// <summary>
-        /// Gets or sets the bank accounts.
-        /// </summary>
-        /// <value>Gets or sets the bank accounts.</value>
-        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
-        public List<BankAccountModel> BankAccounts { get; set; }
-
-        /// <summary>
         /// Gets or sets the e-invoice type as open text (e.g. PDF, XML).
         /// </summary>
         /// <value>Gets or sets the e-invoice type as open text (e.g. PDF, XML).</value>
@@ -189,6 +182,13 @@ namespace Simplic.OxS.SDK.ERP
         /// <value>Gets or sets the addresses.  A personal account can contain multiple addresses.</value>
         [DataMember(Name = "addresses", EmitDefaultValue = true)]
         public List<PersonalAccountAddressModel> Addresses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the bank accounts.
+        /// </summary>
+        /// <value>Gets or sets the bank accounts.</value>
+        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
+        public List<BankAccountModel> BankAccounts { get; set; }
 
         /// <summary>
         /// Gets or sets the create date time.
@@ -248,7 +248,6 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  SepaMandateReference: ").Append(SepaMandateReference).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  CreditLimit: ").Append(CreditLimit).Append("\n");
-            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("  EInvoiceType: ").Append(EInvoiceType).Append("\n");
             sb.Append("  SaleTermsOfPayment: ").Append(SaleTermsOfPayment).Append("\n");
             sb.Append("  PurchaseTermsOfPayment: ").Append(PurchaseTermsOfPayment).Append("\n");
@@ -256,6 +255,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  PaymentMethod: ").Append(PaymentMethod).Append("\n");
             sb.Append("  PersonalAccountGroup: ").Append(PersonalAccountGroup).Append("\n");
             sb.Append("  Addresses: ").Append(Addresses).Append("\n");
+            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("  CreateDateTime: ").Append(CreateDateTime).Append("\n");
             sb.Append("  CreateUserId: ").Append(CreateUserId).Append("\n");
             sb.Append("  CreateUserName: ").Append(CreateUserName).Append("\n");
@@ -337,12 +337,6 @@ namespace Simplic.OxS.SDK.ERP
                     this.CreditLimit.Equals(input.CreditLimit))
                 ) && 
                 (
-                    this.BankAccounts == input.BankAccounts ||
-                    this.BankAccounts != null &&
-                    input.BankAccounts != null &&
-                    this.BankAccounts.SequenceEqual(input.BankAccounts)
-                ) && 
-                (
                     this.EInvoiceType == input.EInvoiceType ||
                     (this.EInvoiceType != null &&
                     this.EInvoiceType.Equals(input.EInvoiceType))
@@ -377,6 +371,12 @@ namespace Simplic.OxS.SDK.ERP
                     this.Addresses != null &&
                     input.Addresses != null &&
                     this.Addresses.SequenceEqual(input.Addresses)
+                ) && 
+                (
+                    this.BankAccounts == input.BankAccounts ||
+                    this.BankAccounts != null &&
+                    input.BankAccounts != null &&
+                    this.BankAccounts.SequenceEqual(input.BankAccounts)
                 ) && 
                 (
                     this.CreateDateTime == input.CreateDateTime ||
@@ -448,10 +448,6 @@ namespace Simplic.OxS.SDK.ERP
                 {
                     hashCode = (hashCode * 59) + this.CreditLimit.GetHashCode();
                 }
-                if (this.BankAccounts != null)
-                {
-                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
-                }
                 if (this.EInvoiceType != null)
                 {
                     hashCode = (hashCode * 59) + this.EInvoiceType.GetHashCode();
@@ -479,6 +475,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.Addresses != null)
                 {
                     hashCode = (hashCode * 59) + this.Addresses.GetHashCode();
+                }
+                if (this.BankAccounts != null)
+                {
+                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
                 }
                 if (this.CreateDateTime != null)
                 {

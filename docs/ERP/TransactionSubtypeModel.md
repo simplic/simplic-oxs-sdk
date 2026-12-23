@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **DueDateMode** | **DueDateMode** |  | [optional] 
 **TransactionNumberDateSource** | **TransactionNumberDateSourceType** |  | [optional] 
 **ExportCostQuantity** | **ExportCostQuantityType** |  | [optional] 
+**DisableElectronicInvoiceCreation** | **bool** | Gets or sets whether the creation of an electronic invoice (XRechnung XML) on print is disabled.  By default (&#x60;false&#x60;) an electronic invoice is created for each printed transaction. | [optional] 
 **IsDeleted** | **bool** | Gets or sets the IsDeleted flag. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

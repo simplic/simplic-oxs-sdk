@@ -100,19 +100,23 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="isGross">Gets or sets a value indicating whether the transaction is gross or net..</param>
         /// <param name="financialExportDisabled">Gets or sets the financial export disabled flag.  This is a flag intended for manually disabling financial export of the transaction..</param>
         /// <param name="validationResult">validationResult.</param>
+        /// <param name="electronicInvoiceValidationResult">electronicInvoiceValidationResult.</param>
         /// <param name="editableResult">editableResult.</param>
         /// <param name="reportingInformation">reportingInformation.</param>
         /// <param name="defaultCostCenters">Gets or sets the default assigned cost centers with their respective percentages..</param>
         /// <param name="defaultCostObjects">Gets or sets the default assigned cost objects with their respective percentages..</param>
         /// <param name="metadataProcessingData">metadataProcessingData.</param>
         /// <param name="cashDiscountDate">Gets or sets the date until which a cash discount is applicable..</param>
+        /// <param name="draftConvertInformation">draftConvertInformation.</param>
+        /// <param name="cancelledTransactionId">Gets or sets the ID of the transaction this transaction cancels.  Only set for cancellation transactions..</param>
+        /// <param name="electronicInvoice">electronicInvoice.</param>
         /// <param name="createDateTime">Gets or sets the date and time the transaction is created..</param>
         /// <param name="createUserId">Gets or sets the id of the user that created the transaction..</param>
         /// <param name="createUserName">Gets or sets the name of the user that created the transaction..</param>
         /// <param name="updateDateTime">Gets or sets the date and time the transaction is updated..</param>
         /// <param name="updateUserId">Gets or sets the id of the user that updated the transaction..</param>
         /// <param name="updateUserName">Gets or sets the name of the user that updated the transaction..</param>
-        public TransactionModel(Guid id = default(Guid), bool isDeleted = default(bool), string number = default(string), string reference = default(string), TransactionTransactionTypeModel type = default(TransactionTransactionTypeModel), DateTime? date = default(DateTime?), DateTime? deliveryDate = default(DateTime?), TermsOfPaymentModel termsOfPayment = default(TermsOfPaymentModel), PaymentMethodModel paymentMethod = default(PaymentMethodModel), CurrencyModel currency = default(CurrencyModel), string description = default(string), TransactionContactModel financialPartner = default(TransactionContactModel), TransactionContactModel deliveryAddress = default(TransactionContactModel), TransactionContactModel invoiceRecipient = default(TransactionContactModel), TransactionContactModel payer = default(TransactionContactModel), TransactionContactModel creator = default(TransactionContactModel), TransactionContactModel responsible = default(TransactionContactModel), TransactionContactModel representative = default(TransactionContactModel), List<TransactionItemModel> items = default(List<TransactionItemModel>), TransactionConvertState? convertState = default(TransactionConvertState?), DateTime? alternativePaymentDeadline = default(DateTime?), double? balance = default(double?), string barcode = default(string), string billToText = default(string), double? cashDiscountPercentValue = default(double?), double? cashDiscountTotal = default(double?), TransactionDocumentModel document = default(TransactionDocumentModel), List<TransactionDocumentModel> attachedDocuments = default(List<TransactionDocumentModel>), TransactionPeriodModel financialAccountingPeriod = default(TransactionPeriodModel), TransactionPeriodModel period = default(TransactionPeriodModel), List<string> states = default(List<string>), TransactionManualVatModel manualVat = default(TransactionManualVatModel), string notes = default(string), DateTime? dueDate = default(DateTime?), string referenceNumber = default(string), TaxGroupModel taxGroup = default(TaxGroupModel), double totalPrice = default(double), double totalPriceGross = default(double), double totalPriceNet = default(double), double totalPriceTax = default(double), int transactionYear = default(int), TransactionUserModel updateUser = default(TransactionUserModel), double signedTotalPriceNet = default(double), double signedTotalPriceGross = default(double), double signedTotalPrice = default(double), double signedTotalPriceTax = default(double), List<TaxKeyTotalPriceValuesModel> taxKeyTotalPrices = default(List<TaxKeyTotalPriceValuesModel>), int sign = default(int), OperationItemCombinationModeModel? operationItemCombinationMode = default(OperationItemCombinationModeModel?), bool isGross = default(bool), bool financialExportDisabled = default(bool), TransactionValidationResultModel validationResult = default(TransactionValidationResultModel), TransactionEditableResultModel editableResult = default(TransactionEditableResultModel), TransactionReportingInformationModel reportingInformation = default(TransactionReportingInformationModel), List<CostCenterAssignmentModel> defaultCostCenters = default(List<CostCenterAssignmentModel>), List<CostCenterAssignmentModel> defaultCostObjects = default(List<CostCenterAssignmentModel>), MetadataProcessingDataModel metadataProcessingData = default(MetadataProcessingDataModel), DateTime? cashDiscountDate = default(DateTime?), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
+        public TransactionModel(Guid id = default(Guid), bool isDeleted = default(bool), string number = default(string), string reference = default(string), TransactionTransactionTypeModel type = default(TransactionTransactionTypeModel), DateTime? date = default(DateTime?), DateTime? deliveryDate = default(DateTime?), TermsOfPaymentModel termsOfPayment = default(TermsOfPaymentModel), PaymentMethodModel paymentMethod = default(PaymentMethodModel), CurrencyModel currency = default(CurrencyModel), string description = default(string), TransactionContactModel financialPartner = default(TransactionContactModel), TransactionContactModel deliveryAddress = default(TransactionContactModel), TransactionContactModel invoiceRecipient = default(TransactionContactModel), TransactionContactModel payer = default(TransactionContactModel), TransactionContactModel creator = default(TransactionContactModel), TransactionContactModel responsible = default(TransactionContactModel), TransactionContactModel representative = default(TransactionContactModel), List<TransactionItemModel> items = default(List<TransactionItemModel>), TransactionConvertState? convertState = default(TransactionConvertState?), DateTime? alternativePaymentDeadline = default(DateTime?), double? balance = default(double?), string barcode = default(string), string billToText = default(string), double? cashDiscountPercentValue = default(double?), double? cashDiscountTotal = default(double?), TransactionDocumentModel document = default(TransactionDocumentModel), List<TransactionDocumentModel> attachedDocuments = default(List<TransactionDocumentModel>), TransactionPeriodModel financialAccountingPeriod = default(TransactionPeriodModel), TransactionPeriodModel period = default(TransactionPeriodModel), List<string> states = default(List<string>), TransactionManualVatModel manualVat = default(TransactionManualVatModel), string notes = default(string), DateTime? dueDate = default(DateTime?), string referenceNumber = default(string), TaxGroupModel taxGroup = default(TaxGroupModel), double totalPrice = default(double), double totalPriceGross = default(double), double totalPriceNet = default(double), double totalPriceTax = default(double), int transactionYear = default(int), TransactionUserModel updateUser = default(TransactionUserModel), double signedTotalPriceNet = default(double), double signedTotalPriceGross = default(double), double signedTotalPrice = default(double), double signedTotalPriceTax = default(double), List<TaxKeyTotalPriceValuesModel> taxKeyTotalPrices = default(List<TaxKeyTotalPriceValuesModel>), int sign = default(int), OperationItemCombinationModeModel? operationItemCombinationMode = default(OperationItemCombinationModeModel?), bool isGross = default(bool), bool financialExportDisabled = default(bool), TransactionValidationResultModel validationResult = default(TransactionValidationResultModel), TransactionElectronicInvoiceValidationResultModel electronicInvoiceValidationResult = default(TransactionElectronicInvoiceValidationResultModel), TransactionEditableResultModel editableResult = default(TransactionEditableResultModel), TransactionReportingInformationModel reportingInformation = default(TransactionReportingInformationModel), List<CostCenterAssignmentModel> defaultCostCenters = default(List<CostCenterAssignmentModel>), List<CostCenterAssignmentModel> defaultCostObjects = default(List<CostCenterAssignmentModel>), MetadataProcessingDataModel metadataProcessingData = default(MetadataProcessingDataModel), DateTime? cashDiscountDate = default(DateTime?), DraftConvertInformationModel draftConvertInformation = default(DraftConvertInformationModel), Guid? cancelledTransactionId = default(Guid?), TransactionElectronicInvoiceModel electronicInvoice = default(TransactionElectronicInvoiceModel), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
         {
             this.Id = id;
             this.IsDeleted = isDeleted;
@@ -166,12 +170,16 @@ namespace Simplic.OxS.SDK.ERP
             this.IsGross = isGross;
             this.FinancialExportDisabled = financialExportDisabled;
             this.ValidationResult = validationResult;
+            this.ElectronicInvoiceValidationResult = electronicInvoiceValidationResult;
             this.EditableResult = editableResult;
             this.ReportingInformation = reportingInformation;
             this.DefaultCostCenters = defaultCostCenters;
             this.DefaultCostObjects = defaultCostObjects;
             this.MetadataProcessingData = metadataProcessingData;
             this.CashDiscountDate = cashDiscountDate;
+            this.DraftConvertInformation = draftConvertInformation;
+            this.CancelledTransactionId = cancelledTransactionId;
+            this.ElectronicInvoice = electronicInvoice;
             this.CreateDateTime = createDateTime;
             this.CreateUserId = createUserId;
             this.CreateUserName = createUserName;
@@ -513,6 +521,12 @@ namespace Simplic.OxS.SDK.ERP
         public TransactionValidationResultModel ValidationResult { get; set; }
 
         /// <summary>
+        /// Gets or Sets ElectronicInvoiceValidationResult
+        /// </summary>
+        [DataMember(Name = "electronicInvoiceValidationResult", EmitDefaultValue = false)]
+        public TransactionElectronicInvoiceValidationResultModel ElectronicInvoiceValidationResult { get; set; }
+
+        /// <summary>
         /// Gets or Sets EditableResult
         /// </summary>
         [DataMember(Name = "editableResult", EmitDefaultValue = false)]
@@ -550,6 +564,25 @@ namespace Simplic.OxS.SDK.ERP
         /// <value>Gets or sets the date until which a cash discount is applicable.</value>
         [DataMember(Name = "cashDiscountDate", EmitDefaultValue = true)]
         public DateTime? CashDiscountDate { get; set; }
+
+        /// <summary>
+        /// Gets or Sets DraftConvertInformation
+        /// </summary>
+        [DataMember(Name = "draftConvertInformation", EmitDefaultValue = false)]
+        public DraftConvertInformationModel DraftConvertInformation { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the transaction this transaction cancels.  Only set for cancellation transactions.
+        /// </summary>
+        /// <value>Gets or sets the ID of the transaction this transaction cancels.  Only set for cancellation transactions.</value>
+        [DataMember(Name = "cancelledTransactionId", EmitDefaultValue = true)]
+        public Guid? CancelledTransactionId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ElectronicInvoice
+        /// </summary>
+        [DataMember(Name = "electronicInvoice", EmitDefaultValue = false)]
+        public TransactionElectronicInvoiceModel ElectronicInvoice { get; set; }
 
         /// <summary>
         /// Gets or sets the date and time the transaction is created.
@@ -653,12 +686,16 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  IsGross: ").Append(IsGross).Append("\n");
             sb.Append("  FinancialExportDisabled: ").Append(FinancialExportDisabled).Append("\n");
             sb.Append("  ValidationResult: ").Append(ValidationResult).Append("\n");
+            sb.Append("  ElectronicInvoiceValidationResult: ").Append(ElectronicInvoiceValidationResult).Append("\n");
             sb.Append("  EditableResult: ").Append(EditableResult).Append("\n");
             sb.Append("  ReportingInformation: ").Append(ReportingInformation).Append("\n");
             sb.Append("  DefaultCostCenters: ").Append(DefaultCostCenters).Append("\n");
             sb.Append("  DefaultCostObjects: ").Append(DefaultCostObjects).Append("\n");
             sb.Append("  MetadataProcessingData: ").Append(MetadataProcessingData).Append("\n");
             sb.Append("  CashDiscountDate: ").Append(CashDiscountDate).Append("\n");
+            sb.Append("  DraftConvertInformation: ").Append(DraftConvertInformation).Append("\n");
+            sb.Append("  CancelledTransactionId: ").Append(CancelledTransactionId).Append("\n");
+            sb.Append("  ElectronicInvoice: ").Append(ElectronicInvoice).Append("\n");
             sb.Append("  CreateDateTime: ").Append(CreateDateTime).Append("\n");
             sb.Append("  CreateUserId: ").Append(CreateUserId).Append("\n");
             sb.Append("  CreateUserName: ").Append(CreateUserName).Append("\n");
@@ -950,6 +987,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.ValidationResult.Equals(input.ValidationResult))
                 ) && 
                 (
+                    this.ElectronicInvoiceValidationResult == input.ElectronicInvoiceValidationResult ||
+                    (this.ElectronicInvoiceValidationResult != null &&
+                    this.ElectronicInvoiceValidationResult.Equals(input.ElectronicInvoiceValidationResult))
+                ) && 
+                (
                     this.EditableResult == input.EditableResult ||
                     (this.EditableResult != null &&
                     this.EditableResult.Equals(input.EditableResult))
@@ -980,6 +1022,21 @@ namespace Simplic.OxS.SDK.ERP
                     this.CashDiscountDate == input.CashDiscountDate ||
                     (this.CashDiscountDate != null &&
                     this.CashDiscountDate.Equals(input.CashDiscountDate))
+                ) && 
+                (
+                    this.DraftConvertInformation == input.DraftConvertInformation ||
+                    (this.DraftConvertInformation != null &&
+                    this.DraftConvertInformation.Equals(input.DraftConvertInformation))
+                ) && 
+                (
+                    this.CancelledTransactionId == input.CancelledTransactionId ||
+                    (this.CancelledTransactionId != null &&
+                    this.CancelledTransactionId.Equals(input.CancelledTransactionId))
+                ) && 
+                (
+                    this.ElectronicInvoice == input.ElectronicInvoice ||
+                    (this.ElectronicInvoice != null &&
+                    this.ElectronicInvoice.Equals(input.ElectronicInvoice))
                 ) && 
                 (
                     this.CreateDateTime == input.CreateDateTime ||
@@ -1185,6 +1242,10 @@ namespace Simplic.OxS.SDK.ERP
                 {
                     hashCode = (hashCode * 59) + this.ValidationResult.GetHashCode();
                 }
+                if (this.ElectronicInvoiceValidationResult != null)
+                {
+                    hashCode = (hashCode * 59) + this.ElectronicInvoiceValidationResult.GetHashCode();
+                }
                 if (this.EditableResult != null)
                 {
                     hashCode = (hashCode * 59) + this.EditableResult.GetHashCode();
@@ -1208,6 +1269,18 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.CashDiscountDate != null)
                 {
                     hashCode = (hashCode * 59) + this.CashDiscountDate.GetHashCode();
+                }
+                if (this.DraftConvertInformation != null)
+                {
+                    hashCode = (hashCode * 59) + this.DraftConvertInformation.GetHashCode();
+                }
+                if (this.CancelledTransactionId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CancelledTransactionId.GetHashCode();
+                }
+                if (this.ElectronicInvoice != null)
+                {
+                    hashCode = (hashCode * 59) + this.ElectronicInvoice.GetHashCode();
                 }
                 if (this.CreateDateTime != null)
                 {
