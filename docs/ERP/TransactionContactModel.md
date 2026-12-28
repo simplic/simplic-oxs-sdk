@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **TaxGroupId** | **Guid?** | Gets or sets the tax group ID. | [optional] 
 **VatId** | **string** | Gets or sets the VAT ID. | [optional] 
 **Address** | [**TransactionAddressModel**](TransactionAddressModel.md) |  | [optional] 
+**PrimaryEmail** | **string** | Gets or sets the primary email address. | [optional] 
+**PrimaryPhoneNumber** | **string** | Gets or sets the primary phone number. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

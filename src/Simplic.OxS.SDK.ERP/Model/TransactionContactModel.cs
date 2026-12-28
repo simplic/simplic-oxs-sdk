@@ -44,7 +44,9 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="taxGroupId">Gets or sets the tax group ID..</param>
         /// <param name="vatId">Gets or sets the VAT ID..</param>
         /// <param name="address">address.</param>
-        public TransactionContactModel(Guid id = default(Guid), string accountNumber = default(string), string companyName = default(string), string firstName = default(string), string lastName = default(string), Guid? taxGroupId = default(Guid?), string vatId = default(string), TransactionAddressModel address = default(TransactionAddressModel))
+        /// <param name="primaryEmail">Gets or sets the primary email address..</param>
+        /// <param name="primaryPhoneNumber">Gets or sets the primary phone number..</param>
+        public TransactionContactModel(Guid id = default(Guid), string accountNumber = default(string), string companyName = default(string), string firstName = default(string), string lastName = default(string), Guid? taxGroupId = default(Guid?), string vatId = default(string), TransactionAddressModel address = default(TransactionAddressModel), string primaryEmail = default(string), string primaryPhoneNumber = default(string))
         {
             this.Id = id;
             this.AccountNumber = accountNumber;
@@ -54,6 +56,8 @@ namespace Simplic.OxS.SDK.ERP
             this.TaxGroupId = taxGroupId;
             this.VatId = vatId;
             this.Address = address;
+            this.PrimaryEmail = primaryEmail;
+            this.PrimaryPhoneNumber = primaryPhoneNumber;
         }
 
         /// <summary>
@@ -112,6 +116,20 @@ namespace Simplic.OxS.SDK.ERP
         public TransactionAddressModel Address { get; set; }
 
         /// <summary>
+        /// Gets or sets the primary email address.
+        /// </summary>
+        /// <value>Gets or sets the primary email address.</value>
+        [DataMember(Name = "primaryEmail", EmitDefaultValue = true)]
+        public string PrimaryEmail { get; set; }
+
+        /// <summary>
+        /// Gets or sets the primary phone number.
+        /// </summary>
+        /// <value>Gets or sets the primary phone number.</value>
+        [DataMember(Name = "primaryPhoneNumber", EmitDefaultValue = true)]
+        public string PrimaryPhoneNumber { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -127,6 +145,8 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  TaxGroupId: ").Append(TaxGroupId).Append("\n");
             sb.Append("  VatId: ").Append(VatId).Append("\n");
             sb.Append("  Address: ").Append(Address).Append("\n");
+            sb.Append("  PrimaryEmail: ").Append(PrimaryEmail).Append("\n");
+            sb.Append("  PrimaryPhoneNumber: ").Append(PrimaryPhoneNumber).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -201,6 +221,16 @@ namespace Simplic.OxS.SDK.ERP
                     this.Address == input.Address ||
                     (this.Address != null &&
                     this.Address.Equals(input.Address))
+                ) && 
+                (
+                    this.PrimaryEmail == input.PrimaryEmail ||
+                    (this.PrimaryEmail != null &&
+                    this.PrimaryEmail.Equals(input.PrimaryEmail))
+                ) && 
+                (
+                    this.PrimaryPhoneNumber == input.PrimaryPhoneNumber ||
+                    (this.PrimaryPhoneNumber != null &&
+                    this.PrimaryPhoneNumber.Equals(input.PrimaryPhoneNumber))
                 );
         }
 
@@ -244,6 +274,14 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.Address != null)
                 {
                     hashCode = (hashCode * 59) + this.Address.GetHashCode();
+                }
+                if (this.PrimaryEmail != null)
+                {
+                    hashCode = (hashCode * 59) + this.PrimaryEmail.GetHashCode();
+                }
+                if (this.PrimaryPhoneNumber != null)
+                {
+                    hashCode = (hashCode * 59) + this.PrimaryPhoneNumber.GetHashCode();
                 }
                 return hashCode;
             }

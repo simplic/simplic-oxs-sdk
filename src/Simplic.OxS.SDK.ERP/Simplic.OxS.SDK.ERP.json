@@ -24746,6 +24746,16 @@
                     },
                     "address": {
                         "$ref": "#/components/schemas/TransactionAddressModel"
+                    },
+                    "primaryEmail": {
+                        "type": "string",
+                        "description": "Gets or sets the primary email address.",
+                        "nullable": true
+                    },
+                    "primaryPhoneNumber": {
+                        "type": "string",
+                        "description": "Gets or sets the primary phone number.",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false,
