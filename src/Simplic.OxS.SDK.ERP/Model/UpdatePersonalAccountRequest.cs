@@ -46,13 +46,14 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="creditLimit">creditLimit.</param>
         /// <param name="eInvoiceType">Gets or sets the e-invoice type as open text (e.g. PDF, XML)..</param>
         /// <param name="addressContactIds">addressContactIds.</param>
+        /// <param name="bankAccounts">Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them..</param>
         /// <param name="saleTermsOfPaymentId">Gets or sets the id of the sale terms of payment..</param>
         /// <param name="purchaseTermsOfPaymentId">Gets or sets the id of the purchase terms of payment..</param>
         /// <param name="taxGroupId">Gets or sets the id of the tax group..</param>
         /// <param name="paymentMethodId">Gets or sets the id of the payment method..</param>
         /// <param name="personalAccountGroupId">Gets or sets the id of the personal account group..</param>
-        /// <param name="bankAccounts">Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them..</param>
-        public UpdatePersonalAccountRequest(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), string eInvoiceType = default(string), List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>))
+        /// <param name="currencyId">Gets or sets the id of the currency..</param>
+        public UpdatePersonalAccountRequest(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), string eInvoiceType = default(string), List<Guid> addressContactIds = default(List<Guid>), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?), Guid? currencyId = default(Guid?))
         {
             this.Id = id;
             this.Number = number;
@@ -64,12 +65,13 @@ namespace Simplic.OxS.SDK.ERP
             this.CreditLimit = creditLimit;
             this.EInvoiceType = eInvoiceType;
             this.AddressContactIds = addressContactIds;
+            this.BankAccounts = bankAccounts;
             this.SaleTermsOfPaymentId = saleTermsOfPaymentId;
             this.PurchaseTermsOfPaymentId = purchaseTermsOfPaymentId;
             this.TaxGroupId = taxGroupId;
             this.PaymentMethodId = paymentMethodId;
             this.PersonalAccountGroupId = personalAccountGroupId;
-            this.BankAccounts = bankAccounts;
+            this.CurrencyId = currencyId;
         }
 
         /// <summary>
@@ -141,6 +143,13 @@ namespace Simplic.OxS.SDK.ERP
         public List<Guid> AddressContactIds { get; set; }
 
         /// <summary>
+        /// Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them.
+        /// </summary>
+        /// <value>Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them.</value>
+        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
+        public List<BankAccountModel> BankAccounts { get; set; }
+
+        /// <summary>
         /// Gets or sets the id of the sale terms of payment.
         /// </summary>
         /// <value>Gets or sets the id of the sale terms of payment.</value>
@@ -176,11 +185,11 @@ namespace Simplic.OxS.SDK.ERP
         public Guid? PersonalAccountGroupId { get; set; }
 
         /// <summary>
-        /// Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them.
+        /// Gets or sets the id of the currency.
         /// </summary>
-        /// <value>Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them.</value>
-        [DataMember(Name = "bankAccounts", EmitDefaultValue = true)]
-        public List<BankAccountModel> BankAccounts { get; set; }
+        /// <value>Gets or sets the id of the currency.</value>
+        [DataMember(Name = "currencyId", EmitDefaultValue = true)]
+        public Guid? CurrencyId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -200,12 +209,13 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  CreditLimit: ").Append(CreditLimit).Append("\n");
             sb.Append("  EInvoiceType: ").Append(EInvoiceType).Append("\n");
             sb.Append("  AddressContactIds: ").Append(AddressContactIds).Append("\n");
+            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("  SaleTermsOfPaymentId: ").Append(SaleTermsOfPaymentId).Append("\n");
             sb.Append("  PurchaseTermsOfPaymentId: ").Append(PurchaseTermsOfPaymentId).Append("\n");
             sb.Append("  TaxGroupId: ").Append(TaxGroupId).Append("\n");
             sb.Append("  PaymentMethodId: ").Append(PaymentMethodId).Append("\n");
             sb.Append("  PersonalAccountGroupId: ").Append(PersonalAccountGroupId).Append("\n");
-            sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
+            sb.Append("  CurrencyId: ").Append(CurrencyId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -292,6 +302,12 @@ namespace Simplic.OxS.SDK.ERP
                     this.AddressContactIds.SequenceEqual(input.AddressContactIds)
                 ) && 
                 (
+                    this.BankAccounts == input.BankAccounts ||
+                    this.BankAccounts != null &&
+                    input.BankAccounts != null &&
+                    this.BankAccounts.SequenceEqual(input.BankAccounts)
+                ) && 
+                (
                     this.SaleTermsOfPaymentId == input.SaleTermsOfPaymentId ||
                     (this.SaleTermsOfPaymentId != null &&
                     this.SaleTermsOfPaymentId.Equals(input.SaleTermsOfPaymentId))
@@ -317,10 +333,9 @@ namespace Simplic.OxS.SDK.ERP
                     this.PersonalAccountGroupId.Equals(input.PersonalAccountGroupId))
                 ) && 
                 (
-                    this.BankAccounts == input.BankAccounts ||
-                    this.BankAccounts != null &&
-                    input.BankAccounts != null &&
-                    this.BankAccounts.SequenceEqual(input.BankAccounts)
+                    this.CurrencyId == input.CurrencyId ||
+                    (this.CurrencyId != null &&
+                    this.CurrencyId.Equals(input.CurrencyId))
                 );
         }
 
@@ -370,6 +385,10 @@ namespace Simplic.OxS.SDK.ERP
                 {
                     hashCode = (hashCode * 59) + this.AddressContactIds.GetHashCode();
                 }
+                if (this.BankAccounts != null)
+                {
+                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
+                }
                 if (this.SaleTermsOfPaymentId != null)
                 {
                     hashCode = (hashCode * 59) + this.SaleTermsOfPaymentId.GetHashCode();
@@ -390,9 +409,9 @@ namespace Simplic.OxS.SDK.ERP
                 {
                     hashCode = (hashCode * 59) + this.PersonalAccountGroupId.GetHashCode();
                 }
-                if (this.BankAccounts != null)
+                if (this.CurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + this.BankAccounts.GetHashCode();
+                    hashCode = (hashCode * 59) + this.CurrencyId.GetHashCode();
                 }
                 return hashCode;
             }

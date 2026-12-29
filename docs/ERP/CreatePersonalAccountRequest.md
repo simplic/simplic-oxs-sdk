@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **TaxGroupId** | **Guid?** | Gets or sets the id of the tax group. | [optional] 
 **PaymentMethodId** | **Guid?** | Gets or sets the id of the payment method. | [optional] 
 **PersonalAccountGroupId** | **Guid?** | Gets or sets the id of the personal account group. | [optional] 
+**CurrencyId** | **Guid?** | Gets or sets the id of the currency. | [optional] 
 **Number** | **string** | gets or sets the number. | [optional] 
 **VatId** | **string** | Gets or sets the vat id. | [optional] 
 **BuyerReference** | **string** | Gets or sets the buyer reference. | [optional] 

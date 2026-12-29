@@ -15,12 +15,13 @@ Name | Type | Description | Notes
 **CreditLimit** | [**CreditLimitModel**](CreditLimitModel.md) |  | [optional] 
 **EInvoiceType** | **string** | Gets or sets the e-invoice type as open text (e.g. PDF, XML). | [optional] 
 **AddressContactIds** | **List&lt;Guid&gt;** |  | [optional] 
+**BankAccounts** | [**List&lt;BankAccountModel&gt;**](BankAccountModel.md) | Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them. | [optional] 
 **SaleTermsOfPaymentId** | **Guid?** | Gets or sets the id of the sale terms of payment. | [optional] 
 **PurchaseTermsOfPaymentId** | **Guid?** | Gets or sets the id of the purchase terms of payment. | [optional] 
 **TaxGroupId** | **Guid?** | Gets or sets the id of the tax group. | [optional] 
 **PaymentMethodId** | **Guid?** | Gets or sets the id of the payment method. | [optional] 
 **PersonalAccountGroupId** | **Guid?** | Gets or sets the id of the personal account group. | [optional] 
-**BankAccounts** | [**List&lt;BankAccountModel&gt;**](BankAccountModel.md) | Gets or sets the bank accounts.  &#x60;null&#x60; (omitted) keeps the stored bank accounts; an empty list clears them. | [optional] 
+**CurrencyId** | **Guid?** | Gets or sets the id of the currency. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

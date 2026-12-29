@@ -42,6 +42,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="taxGroupId">Gets or sets the id of the tax group..</param>
         /// <param name="paymentMethodId">Gets or sets the id of the payment method..</param>
         /// <param name="personalAccountGroupId">Gets or sets the id of the personal account group..</param>
+        /// <param name="currencyId">Gets or sets the id of the currency..</param>
         /// <param name="number">gets or sets the number..</param>
         /// <param name="vatId">Gets or sets the vat id..</param>
         /// <param name="buyerReference">Gets or sets the buyer reference..</param>
@@ -51,7 +52,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="creditLimit">creditLimit.</param>
         /// <param name="bankAccounts">Gets or sets the bank accounts..</param>
         /// <param name="eInvoiceType">Gets or sets the e-invoice type as open text (e.g. PDF, XML)..</param>
-        public CreatePersonalAccountRequest(List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string eInvoiceType = default(string))
+        public CreatePersonalAccountRequest(List<Guid> addressContactIds = default(List<Guid>), Guid? saleTermsOfPaymentId = default(Guid?), Guid? purchaseTermsOfPaymentId = default(Guid?), Guid? taxGroupId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? personalAccountGroupId = default(Guid?), Guid? currencyId = default(Guid?), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), string eInvoiceType = default(string))
         {
             this.AddressContactIds = addressContactIds;
             this.SaleTermsOfPaymentId = saleTermsOfPaymentId;
@@ -59,6 +60,7 @@ namespace Simplic.OxS.SDK.ERP
             this.TaxGroupId = taxGroupId;
             this.PaymentMethodId = paymentMethodId;
             this.PersonalAccountGroupId = personalAccountGroupId;
+            this.CurrencyId = currencyId;
             this.Number = number;
             this.VatId = vatId;
             this.BuyerReference = buyerReference;
@@ -111,6 +113,13 @@ namespace Simplic.OxS.SDK.ERP
         /// <value>Gets or sets the id of the personal account group.</value>
         [DataMember(Name = "personalAccountGroupId", EmitDefaultValue = true)]
         public Guid? PersonalAccountGroupId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the id of the currency.
+        /// </summary>
+        /// <value>Gets or sets the id of the currency.</value>
+        [DataMember(Name = "currencyId", EmitDefaultValue = true)]
+        public Guid? CurrencyId { get; set; }
 
         /// <summary>
         /// gets or sets the number.
@@ -188,6 +197,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  TaxGroupId: ").Append(TaxGroupId).Append("\n");
             sb.Append("  PaymentMethodId: ").Append(PaymentMethodId).Append("\n");
             sb.Append("  PersonalAccountGroupId: ").Append(PersonalAccountGroupId).Append("\n");
+            sb.Append("  CurrencyId: ").Append(CurrencyId).Append("\n");
             sb.Append("  Number: ").Append(Number).Append("\n");
             sb.Append("  VatId: ").Append(VatId).Append("\n");
             sb.Append("  BuyerReference: ").Append(BuyerReference).Append("\n");
@@ -262,6 +272,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.PersonalAccountGroupId == input.PersonalAccountGroupId ||
                     (this.PersonalAccountGroupId != null &&
                     this.PersonalAccountGroupId.Equals(input.PersonalAccountGroupId))
+                ) && 
+                (
+                    this.CurrencyId == input.CurrencyId ||
+                    (this.CurrencyId != null &&
+                    this.CurrencyId.Equals(input.CurrencyId))
                 ) && 
                 (
                     this.Number == input.Number ||
@@ -342,6 +357,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.PersonalAccountGroupId != null)
                 {
                     hashCode = (hashCode * 59) + this.PersonalAccountGroupId.GetHashCode();
+                }
+                if (this.CurrencyId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CurrencyId.GetHashCode();
                 }
                 if (this.Number != null)
                 {

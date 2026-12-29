@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **TaxGroup** | [**TaxGroupModel**](TaxGroupModel.md) |  | [optional] 
 **PaymentMethod** | [**PaymentMethodSubsetModel**](PaymentMethodSubsetModel.md) |  | [optional] 
 **PersonalAccountGroup** | [**PersonalAccountGroupSubsetModel**](PersonalAccountGroupSubsetModel.md) |  | [optional] 
+**Currency** | [**CurrencySubsetModel**](CurrencySubsetModel.md) |  | [optional] 
 **Addresses** | [**List&lt;PersonalAccountAddressModel&gt;**](PersonalAccountAddressModel.md) | Gets or sets the addresses.  A personal account can contain multiple addresses. | [optional] 
 **BankAccounts** | [**List&lt;BankAccountModel&gt;**](BankAccountModel.md) | Gets or sets the bank accounts. | [optional] 
 **CreateDateTime** | **DateTime** | Gets or sets the create date time. | [optional] 

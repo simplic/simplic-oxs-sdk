@@ -50,6 +50,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="taxGroup">taxGroup.</param>
         /// <param name="paymentMethod">paymentMethod.</param>
         /// <param name="personalAccountGroup">personalAccountGroup.</param>
+        /// <param name="currency">currency.</param>
         /// <param name="addresses">Gets or sets the addresses.  A personal account can contain multiple addresses..</param>
         /// <param name="bankAccounts">Gets or sets the bank accounts..</param>
         /// <param name="createDateTime">Gets or sets the create date time..</param>
@@ -58,7 +59,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="updateDateTime">Gets or sets the update date time..</param>
         /// <param name="updateUserId">Gets or sets the update user id..</param>
         /// <param name="updateUserName">Gets or sets the udate user name..</param>
-        public PersonalAccountModel(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), string eInvoiceType = default(string), TermsOfPaymentModel saleTermsOfPayment = default(TermsOfPaymentModel), TermsOfPaymentModel purchaseTermsOfPayment = default(TermsOfPaymentModel), TaxGroupModel taxGroup = default(TaxGroupModel), PaymentMethodSubsetModel paymentMethod = default(PaymentMethodSubsetModel), PersonalAccountGroupSubsetModel personalAccountGroup = default(PersonalAccountGroupSubsetModel), List<PersonalAccountAddressModel> addresses = default(List<PersonalAccountAddressModel>), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
+        public PersonalAccountModel(Guid id = default(Guid), string number = default(string), string vatId = default(string), string buyerReference = default(string), bool useBuyerReferenceAsLeitwegId = default(bool), string sepaMandateReference = default(string), string type = default(string), CreditLimitModel creditLimit = default(CreditLimitModel), string eInvoiceType = default(string), TermsOfPaymentModel saleTermsOfPayment = default(TermsOfPaymentModel), TermsOfPaymentModel purchaseTermsOfPayment = default(TermsOfPaymentModel), TaxGroupModel taxGroup = default(TaxGroupModel), PaymentMethodSubsetModel paymentMethod = default(PaymentMethodSubsetModel), PersonalAccountGroupSubsetModel personalAccountGroup = default(PersonalAccountGroupSubsetModel), CurrencySubsetModel currency = default(CurrencySubsetModel), List<PersonalAccountAddressModel> addresses = default(List<PersonalAccountAddressModel>), List<BankAccountModel> bankAccounts = default(List<BankAccountModel>), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
         {
             this.Id = id;
             this.Number = number;
@@ -74,6 +75,7 @@ namespace Simplic.OxS.SDK.ERP
             this.TaxGroup = taxGroup;
             this.PaymentMethod = paymentMethod;
             this.PersonalAccountGroup = personalAccountGroup;
+            this.Currency = currency;
             this.Addresses = addresses;
             this.BankAccounts = bankAccounts;
             this.CreateDateTime = createDateTime;
@@ -177,6 +179,12 @@ namespace Simplic.OxS.SDK.ERP
         public PersonalAccountGroupSubsetModel PersonalAccountGroup { get; set; }
 
         /// <summary>
+        /// Gets or Sets Currency
+        /// </summary>
+        [DataMember(Name = "currency", EmitDefaultValue = false)]
+        public CurrencySubsetModel Currency { get; set; }
+
+        /// <summary>
         /// Gets or sets the addresses.  A personal account can contain multiple addresses.
         /// </summary>
         /// <value>Gets or sets the addresses.  A personal account can contain multiple addresses.</value>
@@ -254,6 +262,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  TaxGroup: ").Append(TaxGroup).Append("\n");
             sb.Append("  PaymentMethod: ").Append(PaymentMethod).Append("\n");
             sb.Append("  PersonalAccountGroup: ").Append(PersonalAccountGroup).Append("\n");
+            sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  Addresses: ").Append(Addresses).Append("\n");
             sb.Append("  BankAccounts: ").Append(BankAccounts).Append("\n");
             sb.Append("  CreateDateTime: ").Append(CreateDateTime).Append("\n");
@@ -367,6 +376,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.PersonalAccountGroup.Equals(input.PersonalAccountGroup))
                 ) && 
                 (
+                    this.Currency == input.Currency ||
+                    (this.Currency != null &&
+                    this.Currency.Equals(input.Currency))
+                ) && 
+                (
                     this.Addresses == input.Addresses ||
                     this.Addresses != null &&
                     input.Addresses != null &&
@@ -471,6 +485,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.PersonalAccountGroup != null)
                 {
                     hashCode = (hashCode * 59) + this.PersonalAccountGroup.GetHashCode();
+                }
+                if (this.Currency != null)
+                {
+                    hashCode = (hashCode * 59) + this.Currency.GetHashCode();
                 }
                 if (this.Addresses != null)
                 {

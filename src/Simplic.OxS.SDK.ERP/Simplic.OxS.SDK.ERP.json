@@ -18423,6 +18423,12 @@
                         "format": "uuid",
                         "nullable": true
                     },
+                    "currencyId": {
+                        "type": "string",
+                        "description": "Gets or sets the id of the currency.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
                     "number": {
                         "type": "string",
                         "description": "gets or sets the number.",
@@ -19083,6 +19089,39 @@
                 },
                 "additionalProperties": false,
                 "description": "Represents a request to create a Simplic.OxS.ERP.Currency."
+            },
+            "CurrencySubsetModel": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Gets or sets the currency id.",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "number": {
+                        "type": "integer",
+                        "description": "Gets or sets the number.",
+                        "format": "int32"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Gets or sets the name.",
+                        "nullable": true
+                    },
+                    "shortName": {
+                        "type": "string",
+                        "description": "Gets or sets the short name.",
+                        "nullable": true
+                    },
+                    "symbol": {
+                        "type": "string",
+                        "description": "Gets or sets the symbol representing the currency.",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the shared model for Simplic.OxS.ERP.CurrencySubset."
             },
             "DiscountSurchargeMode": {
                 "enum": [
@@ -22870,6 +22909,9 @@
                     },
                     "personalAccountGroup": {
                         "$ref": "#/components/schemas/PersonalAccountGroupSubsetModel"
+                    },
+                    "currency": {
+                        "$ref": "#/components/schemas/CurrencySubsetModel"
                     },
                     "addresses": {
                         "type": "array",
@@ -26954,6 +26996,14 @@
                         },
                         "nullable": true
                     },
+                    "bankAccounts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BankAccountModel"
+                        },
+                        "description": "Gets or sets the bank accounts.\n\n`null` (omitted) keeps the stored bank accounts; an empty list clears them.",
+                        "nullable": true
+                    },
                     "saleTermsOfPaymentId": {
                         "type": "string",
                         "description": "Gets or sets the id of the sale terms of payment.",
@@ -26984,12 +27034,10 @@
                         "format": "uuid",
                         "nullable": true
                     },
-                    "bankAccounts": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/BankAccountModel"
-                        },
-                        "description": "Gets or sets the bank accounts.\n\n`null` (omitted) keeps the stored bank accounts; an empty list clears them.",
+                    "currencyId": {
+                        "type": "string",
+                        "description": "Gets or sets the id of the currency.",
+                        "format": "uuid",
                         "nullable": true
                     }
                 },
