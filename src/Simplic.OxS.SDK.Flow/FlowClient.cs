@@ -44,34 +44,38 @@ public interface IFlowClient
     /// </summary>
     /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
     /// <param name="typescript"> (optional, default to false)</param>
+    /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
     /// <returns>Dictionary&lt;string, TypeMetadata&gt;</returns>
-    Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?));
+    Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?));
 
     /// <summary>
     ///  
     /// </summary>
     /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
     /// <param name="typescript"> (optional, default to false)</param>
+    /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
     /// <returns>ApiResponse of Dictionary&lt;string, TypeMetadata&gt;</returns>
-    ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?));
+    ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?));
         
     /// <summary>
     ///  
     /// </summary>
     /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
     /// <param name="typescript"> (optional, default to false)</param>
+    /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
     /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
     /// <returns>Task of Dictionary&lt;string, TypeMetadata&gt;</returns>
-    Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
+    Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
 
     /// <summary>
     ///  
     /// </summary>
     /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
     /// <param name="typescript"> (optional, default to false)</param>
+    /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
     /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
     /// <returns>Task of ApiResponse (Dictionary&lt;string, TypeMetadata&gt;)</returns>
-    Task<ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
+    Task<ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
 
 
     /// <summary>
@@ -480,12 +484,13 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <returns>Dictionary&lt;string, TypeMetadata&gt;</returns>
-        public Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?))
+        public Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?))
         {
             try
             {
-                return _internalClient.EditorTypes(typescript);
+                return _internalClient.EditorTypes(typescript, qualifiedTypeNames);
             }
             catch (ApiException e)
             {
@@ -498,12 +503,13 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <returns>ApiResponse of Dictionary&lt;string, TypeMetadata&gt;</returns>
-        public Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?))
+        public Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?))
         {
             try
             {
-                return _internalClient.EditorTypesWithHttpInfo(typescript);
+                return _internalClient.EditorTypesWithHttpInfo(typescript, qualifiedTypeNames);
             }
             catch (ApiException e)
             {
@@ -516,13 +522,14 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Dictionary&lt;string, TypeMetadata&gt;</returns>
-        public System.Threading.Tasks.Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public System.Threading.Tasks.Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
             try
             {
-                return _internalClient.EditorTypesAsync(typescript, cancellationToken: cancellationToken);
+                return _internalClient.EditorTypesAsync(typescript, qualifiedTypeNames, cancellationToken: cancellationToken);
             }
             catch (ApiException e)
             {
@@ -535,13 +542,14 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Dictionary&lt;string, TypeMetadata&gt;)</returns>
-        public System.Threading.Tasks.Task<Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public System.Threading.Tasks.Task<Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
             try
             {
-                return _internalClient.EditorTypesWithHttpInfoAsync(typescript, cancellationToken: cancellationToken);
+                return _internalClient.EditorTypesWithHttpInfoAsync(typescript, qualifiedTypeNames, cancellationToken: cancellationToken);
             }
             catch (ApiException e)
             {
@@ -1235,9 +1243,10 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>Dictionary&lt;string, TypeMetadata&gt;</returns>
-        Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?), int operationIndex = 0);
+        Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -1247,9 +1256,10 @@ public interface IFlowClient
         /// </remarks>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Dictionary&lt;string, TypeMetadata&gt;</returns>
-        ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?), int operationIndex = 0);
+        ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -1453,10 +1463,11 @@ public interface IFlowClient
         /// </remarks>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Dictionary&lt;string, TypeMetadata&gt;</returns>
-        System.Threading.Tasks.Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
         /// 
@@ -1466,10 +1477,11 @@ public interface IFlowClient
         /// </remarks>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Dictionary&lt;string, TypeMetadata&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// 
         /// </summary>
@@ -1828,11 +1840,12 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>Dictionary&lt;string, TypeMetadata&gt;</returns>
-        public Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?), int operationIndex = 0)
+        public Dictionary<string, TypeMetadata> EditorTypes(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0)
         {
-            Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> localVarResponse = EditorTypesWithHttpInfo(typescript);
+            Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> localVarResponse = EditorTypesWithHttpInfo(typescript, qualifiedTypeNames);
             return localVarResponse.Data;
         }
 
@@ -1841,9 +1854,10 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of Dictionary&lt;string, TypeMetadata&gt;</returns>
-        public Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?), int operationIndex = 0)
+        public Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> EditorTypesWithHttpInfo(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0)
         {
             Simplic.OxS.SDK.RequestOptions localVarRequestOptions = new Simplic.OxS.SDK.RequestOptions();
 
@@ -1872,6 +1886,10 @@ public interface IFlowClient
             if (typescript != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Simplic.OxS.SDK.ClientUtils.ParameterToMultiMap("", "typescript", typescript));
+            }
+            if (qualifiedTypeNames != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Simplic.OxS.SDK.ClientUtils.ParameterToMultiMap("", "qualifiedTypeNames", qualifiedTypeNames));
             }
 
             localVarRequestOptions.Operation = "FlowClient.FlowEditorTypesGet";
@@ -1907,12 +1925,13 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Dictionary&lt;string, TypeMetadata&gt;</returns>
-        public async System.Threading.Tasks.Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Dictionary<string, TypeMetadata>> EditorTypesAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
-            Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> localVarResponse = await EditorTypesWithHttpInfoAsync(typescript, operationIndex, cancellationToken).ConfigureAwait(false);
+            Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>> localVarResponse = await EditorTypesWithHttpInfoAsync(typescript, qualifiedTypeNames, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1921,10 +1940,11 @@ public interface IFlowClient
         /// </summary>
         /// <exception cref="Simplic.OxS.SDK.ApiException">Thrown when fails to make API call</exception>
         /// <param name="typescript"> (optional, default to false)</param>
+        /// <param name="qualifiedTypeNames"> (optional, default to false)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Dictionary&lt;string, TypeMetadata&gt;)</returns>
-        public async System.Threading.Tasks.Task<Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Simplic.OxS.SDK.ApiResponse<Dictionary<string, TypeMetadata>>> EditorTypesWithHttpInfoAsync(bool? typescript = default(bool?), bool? qualifiedTypeNames = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
         {
 
             Simplic.OxS.SDK.RequestOptions localVarRequestOptions = new Simplic.OxS.SDK.RequestOptions();
@@ -1954,6 +1974,10 @@ public interface IFlowClient
             if (typescript != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Simplic.OxS.SDK.ClientUtils.ParameterToMultiMap("", "typescript", typescript));
+            }
+            if (qualifiedTypeNames != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Simplic.OxS.SDK.ClientUtils.ParameterToMultiMap("", "qualifiedTypeNames", qualifiedTypeNames));
             }
 
             localVarRequestOptions.Operation = "FlowClient.FlowEditorTypesGet";

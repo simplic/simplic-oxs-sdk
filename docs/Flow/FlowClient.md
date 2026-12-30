@@ -17,7 +17,7 @@ All URIs are relative to *https://dev-oxs.simplic.io/flow-api/v1*
 
 <a id="floweditortypesget"></a>
 # **EditorTypes**
-> Dictionary&lt;string, TypeMetadata&gt; EditorTypes (bool? typescript = null)
+> Dictionary&lt;string, TypeMetadata&gt; EditorTypes (bool? typescript = null, bool? qualifiedTypeNames = null)
 
 
 
@@ -47,10 +47,11 @@ namespace Example
 
             var apiInstance = new FlowClient(config);
             var typescript = false;  // bool? |  (optional)  (default to false)
+            var qualifiedTypeNames = false;  // bool? |  (optional)  (default to false)
 
             try
             {
-                Dictionary<string, TypeMetadata> result = apiInstance.EditorTypes(typescript);
+                Dictionary<string, TypeMetadata> result = apiInstance.EditorTypes(typescript, qualifiedTypeNames);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    ApiResponse<Dictionary<string, TypeMetadata>> response = apiInstance.EditorTypesWithHttpInfo(typescript);
+    ApiResponse<Dictionary<string, TypeMetadata>> response = apiInstance.EditorTypesWithHttpInfo(typescript, qualifiedTypeNames);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,6 +89,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **typescript** | **bool?** |  | [optional] [default to false] |
+| **qualifiedTypeNames** | **bool?** |  | [optional] [default to false] |
 
 ### Return type
 

@@ -19741,6 +19741,9 @@
                     "seller": {
                         "$ref": "#/components/schemas/ImportedParty"
                     },
+                    "shipTo": {
+                        "$ref": "#/components/schemas/ImportedParty"
+                    },
                     "debitorBankAccounts": {
                         "type": "array",
                         "items": {

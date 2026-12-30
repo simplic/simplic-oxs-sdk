@@ -916,6 +916,14 @@
                             "type": "boolean",
                             "default": false
                         }
+                    },
+                    {
+                        "name": "qualifiedTypeNames",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
                     }
                 ],
                 "responses": {

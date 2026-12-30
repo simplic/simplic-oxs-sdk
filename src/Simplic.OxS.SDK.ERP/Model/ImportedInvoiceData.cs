@@ -59,6 +59,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="buyerReference">buyerReference.</param>
         /// <param name="buyer">buyer.</param>
         /// <param name="seller">seller.</param>
+        /// <param name="shipTo">shipTo.</param>
         /// <param name="debitorBankAccounts">debitorBankAccounts.</param>
         /// <param name="creditorBankAccounts">creditorBankAccounts.</param>
         /// <param name="notes">notes.</param>
@@ -69,7 +70,7 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="textItems">textItems.</param>
         /// <param name="billableItems">billableItems.</param>
         /// <param name="discountsSurcharges">discountsSurcharges.</param>
-        public ImportedInvoiceData(string number = default(string), DateTime? invoiceDate = default(DateTime?), DateTime? deliveryDate = default(DateTime?), ImportedBillingPeriod billingPeriod = default(ImportedBillingPeriod), CurrencyCode? currency = default(CurrencyCode?), ImportedTotals totals = default(ImportedTotals), string businessProcess = default(string), string referenceNumber = default(string), string buyerReference = default(string), ImportedParty buyer = default(ImportedParty), ImportedParty seller = default(ImportedParty), List<BankAccount> debitorBankAccounts = default(List<BankAccount>), List<BankAccount> creditorBankAccounts = default(List<BankAccount>), List<string> notes = default(List<string>), PaymentMethod paymentMethod = default(PaymentMethod), TermsOfPayment termsOfPayment = default(TermsOfPayment), List<ImportedTax> taxes = default(List<ImportedTax>), InvoiceType? type = default(InvoiceType?), List<ImportedInvoiceItemText> textItems = default(List<ImportedInvoiceItemText>), List<ImportedInvoiceItemBillable> billableItems = default(List<ImportedInvoiceItemBillable>), List<ImportedInvoiceDiscountSurcharge> discountsSurcharges = default(List<ImportedInvoiceDiscountSurcharge>))
+        public ImportedInvoiceData(string number = default(string), DateTime? invoiceDate = default(DateTime?), DateTime? deliveryDate = default(DateTime?), ImportedBillingPeriod billingPeriod = default(ImportedBillingPeriod), CurrencyCode? currency = default(CurrencyCode?), ImportedTotals totals = default(ImportedTotals), string businessProcess = default(string), string referenceNumber = default(string), string buyerReference = default(string), ImportedParty buyer = default(ImportedParty), ImportedParty seller = default(ImportedParty), ImportedParty shipTo = default(ImportedParty), List<BankAccount> debitorBankAccounts = default(List<BankAccount>), List<BankAccount> creditorBankAccounts = default(List<BankAccount>), List<string> notes = default(List<string>), PaymentMethod paymentMethod = default(PaymentMethod), TermsOfPayment termsOfPayment = default(TermsOfPayment), List<ImportedTax> taxes = default(List<ImportedTax>), InvoiceType? type = default(InvoiceType?), List<ImportedInvoiceItemText> textItems = default(List<ImportedInvoiceItemText>), List<ImportedInvoiceItemBillable> billableItems = default(List<ImportedInvoiceItemBillable>), List<ImportedInvoiceDiscountSurcharge> discountsSurcharges = default(List<ImportedInvoiceDiscountSurcharge>))
         {
             this.Number = number;
             this.InvoiceDate = invoiceDate;
@@ -82,6 +83,7 @@ namespace Simplic.OxS.SDK.ERP
             this.BuyerReference = buyerReference;
             this.Buyer = buyer;
             this.Seller = seller;
+            this.ShipTo = shipTo;
             this.DebitorBankAccounts = debitorBankAccounts;
             this.CreditorBankAccounts = creditorBankAccounts;
             this.Notes = notes;
@@ -153,6 +155,12 @@ namespace Simplic.OxS.SDK.ERP
         /// </summary>
         [DataMember(Name = "seller", EmitDefaultValue = false)]
         public ImportedParty Seller { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ShipTo
+        /// </summary>
+        [DataMember(Name = "shipTo", EmitDefaultValue = false)]
+        public ImportedParty ShipTo { get; set; }
 
         /// <summary>
         /// Gets or Sets DebitorBankAccounts
@@ -227,6 +235,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  BuyerReference: ").Append(BuyerReference).Append("\n");
             sb.Append("  Buyer: ").Append(Buyer).Append("\n");
             sb.Append("  Seller: ").Append(Seller).Append("\n");
+            sb.Append("  ShipTo: ").Append(ShipTo).Append("\n");
             sb.Append("  DebitorBankAccounts: ").Append(DebitorBankAccounts).Append("\n");
             sb.Append("  CreditorBankAccounts: ").Append(CreditorBankAccounts).Append("\n");
             sb.Append("  Notes: ").Append(Notes).Append("\n");
@@ -325,6 +334,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.Seller == input.Seller ||
                     (this.Seller != null &&
                     this.Seller.Equals(input.Seller))
+                ) && 
+                (
+                    this.ShipTo == input.ShipTo ||
+                    (this.ShipTo != null &&
+                    this.ShipTo.Equals(input.ShipTo))
                 ) && 
                 (
                     this.DebitorBankAccounts == input.DebitorBankAccounts ||
@@ -433,6 +447,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.Seller != null)
                 {
                     hashCode = (hashCode * 59) + this.Seller.GetHashCode();
+                }
+                if (this.ShipTo != null)
+                {
+                    hashCode = (hashCode * 59) + this.ShipTo.GetHashCode();
                 }
                 if (this.DebitorBankAccounts != null)
                 {

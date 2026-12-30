@@ -8256,6 +8256,9 @@
                         "description": "Gets or sets the WebfleetV2 access grant id that authorises the application for the\nconfigured Webfleet account.",
                         "nullable": true
                     },
+                    "telemetryMode": {
+                        "$ref": "#/components/schemas/WebFleetV2TelemetryMode"
+                    },
                     "apiKey": {
                         "type": "string",
                         "description": "Gets or sest the api key.",
@@ -9130,6 +9133,14 @@
                 },
                 "additionalProperties": false,
                 "description": "Representsthe model to a vehicle configuration."
+            },
+            "WebFleetV2TelemetryMode": {
+                "enum": [
+                    0,
+                    1
+                ],
+                "type": "integer",
+                "format": "int32"
             },
             "WorkflowResponse": {
                 "type": "object",

@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **BuyerReference** | **string** |  | [optional] 
 **Buyer** | [**ImportedParty**](ImportedParty.md) |  | [optional] 
 **Seller** | [**ImportedParty**](ImportedParty.md) |  | [optional] 
+**ShipTo** | [**ImportedParty**](ImportedParty.md) |  | [optional] 
 **DebitorBankAccounts** | [**List&lt;BankAccount&gt;**](BankAccount.md) |  | [optional] 
 **CreditorBankAccounts** | [**List&lt;BankAccount&gt;**](BankAccount.md) |  | [optional] 
 **Notes** | **List&lt;string&gt;** |  | [optional] 

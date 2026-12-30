@@ -33,6 +33,12 @@ namespace Simplic.OxS.SDK.Telematic
     [DataContract(Name = "ProviderConfigurationModel")]
     public partial class ProviderConfigurationModel : IEquatable<ProviderConfigurationModel>, IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets TelemetryMode
+        /// </summary>
+        [DataMember(Name = "telemetryMode", EmitDefaultValue = false)]
+        public WebFleetV2TelemetryMode? TelemetryMode { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ProviderConfigurationModel" /> class.
         /// </summary>
@@ -40,18 +46,20 @@ namespace Simplic.OxS.SDK.Telematic
         /// <param name="password">Gets or sets the password..</param>
         /// <param name="accountName">Gets or sets the account name..</param>
         /// <param name="accessGrantId">Gets or sets the WebfleetV2 access grant id that authorises the application for the configured Webfleet account..</param>
+        /// <param name="telemetryMode">telemetryMode.</param>
         /// <param name="apiKey">Gets or sest the api key..</param>
         /// <param name="externalId">Gets or sets the external id.  Used for the Fleethand provider..</param>
         /// <param name="systemNr">Gets or sets the system number..</param>
         /// <param name="integrator">Gets or sets the integrator..</param>
         /// <param name="company">Gets or sets the Yellowfox RTI company key..</param>
         /// <param name="importKey">Gets or sets the Yellowfox RTI import key..</param>
-        public ProviderConfigurationModel(string username = default(string), string password = default(string), string accountName = default(string), string accessGrantId = default(string), string apiKey = default(string), string externalId = default(string), int systemNr = default(int), string integrator = default(string), string company = default(string), string importKey = default(string))
+        public ProviderConfigurationModel(string username = default(string), string password = default(string), string accountName = default(string), string accessGrantId = default(string), WebFleetV2TelemetryMode? telemetryMode = default(WebFleetV2TelemetryMode?), string apiKey = default(string), string externalId = default(string), int systemNr = default(int), string integrator = default(string), string company = default(string), string importKey = default(string))
         {
             this.Username = username;
             this.Password = password;
             this.AccountName = accountName;
             this.AccessGrantId = accessGrantId;
+            this.TelemetryMode = telemetryMode;
             this.ApiKey = apiKey;
             this.ExternalId = externalId;
             this.SystemNr = systemNr;
@@ -142,6 +150,7 @@ namespace Simplic.OxS.SDK.Telematic
             sb.Append("  Password: ").Append(Password).Append("\n");
             sb.Append("  AccountName: ").Append(AccountName).Append("\n");
             sb.Append("  AccessGrantId: ").Append(AccessGrantId).Append("\n");
+            sb.Append("  TelemetryMode: ").Append(TelemetryMode).Append("\n");
             sb.Append("  ApiKey: ").Append(ApiKey).Append("\n");
             sb.Append("  ExternalId: ").Append(ExternalId).Append("\n");
             sb.Append("  SystemNr: ").Append(SystemNr).Append("\n");
@@ -204,6 +213,10 @@ namespace Simplic.OxS.SDK.Telematic
                     this.AccessGrantId.Equals(input.AccessGrantId))
                 ) && 
                 (
+                    this.TelemetryMode == input.TelemetryMode ||
+                    this.TelemetryMode.Equals(input.TelemetryMode)
+                ) && 
+                (
                     this.ApiKey == input.ApiKey ||
                     (this.ApiKey != null &&
                     this.ApiKey.Equals(input.ApiKey))
@@ -259,6 +272,7 @@ namespace Simplic.OxS.SDK.Telematic
                 {
                     hashCode = (hashCode * 59) + this.AccessGrantId.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.TelemetryMode.GetHashCode();
                 if (this.ApiKey != null)
                 {
                     hashCode = (hashCode * 59) + this.ApiKey.GetHashCode();
