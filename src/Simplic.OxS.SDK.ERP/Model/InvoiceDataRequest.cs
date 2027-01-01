@@ -68,7 +68,13 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="items">Gets or sets the set of invoice items..</param>
         /// <param name="additionalReferencedDocuments">Gets or sets the set of additional referenced documents..</param>
         /// <param name="invoiceReferencedDocument">invoiceReferencedDocument.</param>
-        public InvoiceDataRequest(string number = default(string), DateTime invoiceDate = default(DateTime), DateTime deliveryDate = default(DateTime), BillingPeriodRequest billingPeriod = default(BillingPeriodRequest), CurrencyCode? currency = default(CurrencyCode?), string businessProcess = default(string), string referenceNumber = default(string), string buyerReference = default(string), PartyRequest buyer = default(PartyRequest), PartyRequest seller = default(PartyRequest), List<BankAccountRequest> debitorBankAccounts = default(List<BankAccountRequest>), List<BankAccountRequest> creditorBankAccounts = default(List<BankAccountRequest>), List<string> notes = default(List<string>), ElectronicInvoicingPaymentMethodRequest paymentMethod = default(ElectronicInvoicingPaymentMethodRequest), ElectronicInvoicingTermsOfPaymentRequest termsOfPayment = default(ElectronicInvoicingTermsOfPaymentRequest), List<TaxRequest> taxes = default(List<TaxRequest>), InvoiceType? type = default(InvoiceType?), List<InvoiceItemRequest> items = default(List<InvoiceItemRequest>), List<AdditionalReferencedDocumentRequest> additionalReferencedDocuments = default(List<AdditionalReferencedDocumentRequest>), InvoiceReferencedDocumentRequest invoiceReferencedDocument = default(InvoiceReferencedDocumentRequest))
+        /// <param name="projectReference">Gets or sets the project reference ID (BT-11)..</param>
+        /// <param name="projectName">Gets or sets the project name (BT-11). Falls back to the project reference if not set..</param>
+        /// <param name="contractReference">Gets or sets the contract reference (BT-12)..</param>
+        /// <param name="purchaseOrderReference">Gets or sets the purchase order reference (BT-13)..</param>
+        /// <param name="despatchAdviceReference">Gets or sets the despatch advice reference (BT-16)..</param>
+        /// <param name="buyerAccountingReference">Gets or sets the buyer accounting reference (BT-19)..</param>
+        public InvoiceDataRequest(string number = default(string), DateTime invoiceDate = default(DateTime), DateTime deliveryDate = default(DateTime), BillingPeriodRequest billingPeriod = default(BillingPeriodRequest), CurrencyCode? currency = default(CurrencyCode?), string businessProcess = default(string), string referenceNumber = default(string), string buyerReference = default(string), PartyRequest buyer = default(PartyRequest), PartyRequest seller = default(PartyRequest), List<BankAccountRequest> debitorBankAccounts = default(List<BankAccountRequest>), List<BankAccountRequest> creditorBankAccounts = default(List<BankAccountRequest>), List<string> notes = default(List<string>), ElectronicInvoicingPaymentMethodRequest paymentMethod = default(ElectronicInvoicingPaymentMethodRequest), ElectronicInvoicingTermsOfPaymentRequest termsOfPayment = default(ElectronicInvoicingTermsOfPaymentRequest), List<TaxRequest> taxes = default(List<TaxRequest>), InvoiceType? type = default(InvoiceType?), List<InvoiceItemRequest> items = default(List<InvoiceItemRequest>), List<AdditionalReferencedDocumentRequest> additionalReferencedDocuments = default(List<AdditionalReferencedDocumentRequest>), InvoiceReferencedDocumentRequest invoiceReferencedDocument = default(InvoiceReferencedDocumentRequest), string projectReference = default(string), string projectName = default(string), string contractReference = default(string), string purchaseOrderReference = default(string), string despatchAdviceReference = default(string), string buyerAccountingReference = default(string))
         {
             this.Number = number;
             this.InvoiceDate = invoiceDate;
@@ -90,6 +96,12 @@ namespace Simplic.OxS.SDK.ERP
             this.Items = items;
             this.AdditionalReferencedDocuments = additionalReferencedDocuments;
             this.InvoiceReferencedDocument = invoiceReferencedDocument;
+            this.ProjectReference = projectReference;
+            this.ProjectName = projectName;
+            this.ContractReference = contractReference;
+            this.PurchaseOrderReference = purchaseOrderReference;
+            this.DespatchAdviceReference = despatchAdviceReference;
+            this.BuyerAccountingReference = buyerAccountingReference;
         }
 
         /// <summary>
@@ -213,6 +225,48 @@ namespace Simplic.OxS.SDK.ERP
         public InvoiceReferencedDocumentRequest InvoiceReferencedDocument { get; set; }
 
         /// <summary>
+        /// Gets or sets the project reference ID (BT-11).
+        /// </summary>
+        /// <value>Gets or sets the project reference ID (BT-11).</value>
+        [DataMember(Name = "projectReference", EmitDefaultValue = true)]
+        public string ProjectReference { get; set; }
+
+        /// <summary>
+        /// Gets or sets the project name (BT-11). Falls back to the project reference if not set.
+        /// </summary>
+        /// <value>Gets or sets the project name (BT-11). Falls back to the project reference if not set.</value>
+        [DataMember(Name = "projectName", EmitDefaultValue = true)]
+        public string ProjectName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the contract reference (BT-12).
+        /// </summary>
+        /// <value>Gets or sets the contract reference (BT-12).</value>
+        [DataMember(Name = "contractReference", EmitDefaultValue = true)]
+        public string ContractReference { get; set; }
+
+        /// <summary>
+        /// Gets or sets the purchase order reference (BT-13).
+        /// </summary>
+        /// <value>Gets or sets the purchase order reference (BT-13).</value>
+        [DataMember(Name = "purchaseOrderReference", EmitDefaultValue = true)]
+        public string PurchaseOrderReference { get; set; }
+
+        /// <summary>
+        /// Gets or sets the despatch advice reference (BT-16).
+        /// </summary>
+        /// <value>Gets or sets the despatch advice reference (BT-16).</value>
+        [DataMember(Name = "despatchAdviceReference", EmitDefaultValue = true)]
+        public string DespatchAdviceReference { get; set; }
+
+        /// <summary>
+        /// Gets or sets the buyer accounting reference (BT-19).
+        /// </summary>
+        /// <value>Gets or sets the buyer accounting reference (BT-19).</value>
+        [DataMember(Name = "buyerAccountingReference", EmitDefaultValue = true)]
+        public string BuyerAccountingReference { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -240,6 +294,12 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  AdditionalReferencedDocuments: ").Append(AdditionalReferencedDocuments).Append("\n");
             sb.Append("  InvoiceReferencedDocument: ").Append(InvoiceReferencedDocument).Append("\n");
+            sb.Append("  ProjectReference: ").Append(ProjectReference).Append("\n");
+            sb.Append("  ProjectName: ").Append(ProjectName).Append("\n");
+            sb.Append("  ContractReference: ").Append(ContractReference).Append("\n");
+            sb.Append("  PurchaseOrderReference: ").Append(PurchaseOrderReference).Append("\n");
+            sb.Append("  DespatchAdviceReference: ").Append(DespatchAdviceReference).Append("\n");
+            sb.Append("  BuyerAccountingReference: ").Append(BuyerAccountingReference).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -378,6 +438,36 @@ namespace Simplic.OxS.SDK.ERP
                     this.InvoiceReferencedDocument == input.InvoiceReferencedDocument ||
                     (this.InvoiceReferencedDocument != null &&
                     this.InvoiceReferencedDocument.Equals(input.InvoiceReferencedDocument))
+                ) && 
+                (
+                    this.ProjectReference == input.ProjectReference ||
+                    (this.ProjectReference != null &&
+                    this.ProjectReference.Equals(input.ProjectReference))
+                ) && 
+                (
+                    this.ProjectName == input.ProjectName ||
+                    (this.ProjectName != null &&
+                    this.ProjectName.Equals(input.ProjectName))
+                ) && 
+                (
+                    this.ContractReference == input.ContractReference ||
+                    (this.ContractReference != null &&
+                    this.ContractReference.Equals(input.ContractReference))
+                ) && 
+                (
+                    this.PurchaseOrderReference == input.PurchaseOrderReference ||
+                    (this.PurchaseOrderReference != null &&
+                    this.PurchaseOrderReference.Equals(input.PurchaseOrderReference))
+                ) && 
+                (
+                    this.DespatchAdviceReference == input.DespatchAdviceReference ||
+                    (this.DespatchAdviceReference != null &&
+                    this.DespatchAdviceReference.Equals(input.DespatchAdviceReference))
+                ) && 
+                (
+                    this.BuyerAccountingReference == input.BuyerAccountingReference ||
+                    (this.BuyerAccountingReference != null &&
+                    this.BuyerAccountingReference.Equals(input.BuyerAccountingReference))
                 );
         }
 
@@ -463,6 +553,30 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.InvoiceReferencedDocument != null)
                 {
                     hashCode = (hashCode * 59) + this.InvoiceReferencedDocument.GetHashCode();
+                }
+                if (this.ProjectReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.ProjectReference.GetHashCode();
+                }
+                if (this.ProjectName != null)
+                {
+                    hashCode = (hashCode * 59) + this.ProjectName.GetHashCode();
+                }
+                if (this.ContractReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.ContractReference.GetHashCode();
+                }
+                if (this.PurchaseOrderReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.PurchaseOrderReference.GetHashCode();
+                }
+                if (this.DespatchAdviceReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.DespatchAdviceReference.GetHashCode();
+                }
+                if (this.BuyerAccountingReference != null)
+                {
+                    hashCode = (hashCode * 59) + this.BuyerAccountingReference.GetHashCode();
                 }
                 return hashCode;
             }

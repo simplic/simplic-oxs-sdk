@@ -67,6 +67,7 @@ Name | Type | Description | Notes
 **DraftConvertInformation** | [**DraftConvertInformationModel**](DraftConvertInformationModel.md) |  | [optional] 
 **CancelledTransactionId** | **Guid?** | Gets or sets the ID of the transaction this transaction cancels.  Only set for cancellation transactions. | [optional] 
 **ElectronicInvoice** | [**TransactionElectronicInvoiceModel**](TransactionElectronicInvoiceModel.md) |  | [optional] 
+**ElectronicInvoiceFields** | [**TransactionElectronicInvoiceFieldsModel**](TransactionElectronicInvoiceFieldsModel.md) |  | [optional] 
 **CreateDateTime** | **DateTime** | Gets or sets the date and time the transaction is created. | [optional] 
 **CreateUserId** | **Guid?** | Gets or sets the id of the user that created the transaction. | [optional] 
 **CreateUserName** | **string** | Gets or sets the name of the user that created the transaction. | [optional] 

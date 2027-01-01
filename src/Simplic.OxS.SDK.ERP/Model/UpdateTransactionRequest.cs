@@ -79,7 +79,8 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="defaultCostCenters">Gets or sets the default assigned cost centers given by ID with their respective percentages..</param>
         /// <param name="defaultCostObjects">Gets or sets the default assigned cost objects given by ID with their respective percentages..</param>
         /// <param name="metadataProcessingData">metadataProcessingData.</param>
-        public UpdateTransactionRequest(string number = default(string), string reference = default(string), Guid? typeId = default(Guid?), Guid? subtypeId = default(Guid?), DateTime? date = default(DateTime?), DateTime? deliveryDate = default(DateTime?), Guid? termsOfPaymentId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? currencyId = default(Guid?), string description = default(string), TransactionContactRequest financialPartner = default(TransactionContactRequest), TransactionContactRequest deliveryAddress = default(TransactionContactRequest), TransactionContactRequest invoiceRecipient = default(TransactionContactRequest), TransactionContactRequest payer = default(TransactionContactRequest), TransactionContactRequest responsible = default(TransactionContactRequest), TransactionContactRequest representative = default(TransactionContactRequest), List<TransactionItemRequest> items = default(List<TransactionItemRequest>), DateTime? alternativePaymentDeadline = default(DateTime?), double? balance = default(double?), string barcode = default(string), string billToText = default(string), double? cashDiscountPercentValue = default(double?), double? cashDiscountTotal = default(double?), Guid? financialAccountingPeriodId = default(Guid?), Guid? periodId = default(Guid?), List<string> states = default(List<string>), TransactionManualVatRequest manualVAT = default(TransactionManualVatRequest), string notes = default(string), DateTime? dueDate = default(DateTime?), string referenceNumber = default(string), Guid? taxGroupId = default(Guid?), OperationItemCombinationModeModel? operationItemCombinationMode = default(OperationItemCombinationModeModel?), bool? isGross = default(bool?), bool? financialExportDisabled = default(bool?), List<CostCenterAssignmentRequest> defaultCostCenters = default(List<CostCenterAssignmentRequest>), List<CostCenterAssignmentRequest> defaultCostObjects = default(List<CostCenterAssignmentRequest>), MetadataProcessingDataRequest metadataProcessingData = default(MetadataProcessingDataRequest))
+        /// <param name="electronicInvoiceFields">electronicInvoiceFields.</param>
+        public UpdateTransactionRequest(string number = default(string), string reference = default(string), Guid? typeId = default(Guid?), Guid? subtypeId = default(Guid?), DateTime? date = default(DateTime?), DateTime? deliveryDate = default(DateTime?), Guid? termsOfPaymentId = default(Guid?), Guid? paymentMethodId = default(Guid?), Guid? currencyId = default(Guid?), string description = default(string), TransactionContactRequest financialPartner = default(TransactionContactRequest), TransactionContactRequest deliveryAddress = default(TransactionContactRequest), TransactionContactRequest invoiceRecipient = default(TransactionContactRequest), TransactionContactRequest payer = default(TransactionContactRequest), TransactionContactRequest responsible = default(TransactionContactRequest), TransactionContactRequest representative = default(TransactionContactRequest), List<TransactionItemRequest> items = default(List<TransactionItemRequest>), DateTime? alternativePaymentDeadline = default(DateTime?), double? balance = default(double?), string barcode = default(string), string billToText = default(string), double? cashDiscountPercentValue = default(double?), double? cashDiscountTotal = default(double?), Guid? financialAccountingPeriodId = default(Guid?), Guid? periodId = default(Guid?), List<string> states = default(List<string>), TransactionManualVatRequest manualVAT = default(TransactionManualVatRequest), string notes = default(string), DateTime? dueDate = default(DateTime?), string referenceNumber = default(string), Guid? taxGroupId = default(Guid?), OperationItemCombinationModeModel? operationItemCombinationMode = default(OperationItemCombinationModeModel?), bool? isGross = default(bool?), bool? financialExportDisabled = default(bool?), List<CostCenterAssignmentRequest> defaultCostCenters = default(List<CostCenterAssignmentRequest>), List<CostCenterAssignmentRequest> defaultCostObjects = default(List<CostCenterAssignmentRequest>), MetadataProcessingDataRequest metadataProcessingData = default(MetadataProcessingDataRequest), TransactionElectronicInvoiceFieldsRequest electronicInvoiceFields = default(TransactionElectronicInvoiceFieldsRequest))
         {
             this.Number = number;
             this.Reference = reference;
@@ -118,6 +119,7 @@ namespace Simplic.OxS.SDK.ERP
             this.DefaultCostCenters = defaultCostCenters;
             this.DefaultCostObjects = defaultCostObjects;
             this.MetadataProcessingData = metadataProcessingData;
+            this.ElectronicInvoiceFields = electronicInvoiceFields;
         }
 
         /// <summary>
@@ -365,6 +367,12 @@ namespace Simplic.OxS.SDK.ERP
         public MetadataProcessingDataRequest MetadataProcessingData { get; set; }
 
         /// <summary>
+        /// Gets or Sets ElectronicInvoiceFields
+        /// </summary>
+        [DataMember(Name = "electronicInvoiceFields", EmitDefaultValue = false)]
+        public TransactionElectronicInvoiceFieldsRequest ElectronicInvoiceFields { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -409,6 +417,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  DefaultCostCenters: ").Append(DefaultCostCenters).Append("\n");
             sb.Append("  DefaultCostObjects: ").Append(DefaultCostObjects).Append("\n");
             sb.Append("  MetadataProcessingData: ").Append(MetadataProcessingData).Append("\n");
+            sb.Append("  ElectronicInvoiceFields: ").Append(ElectronicInvoiceFields).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -631,6 +640,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.MetadataProcessingData == input.MetadataProcessingData ||
                     (this.MetadataProcessingData != null &&
                     this.MetadataProcessingData.Equals(input.MetadataProcessingData))
+                ) && 
+                (
+                    this.ElectronicInvoiceFields == input.ElectronicInvoiceFields ||
+                    (this.ElectronicInvoiceFields != null &&
+                    this.ElectronicInvoiceFields.Equals(input.ElectronicInvoiceFields))
                 );
         }
 
@@ -787,6 +801,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.MetadataProcessingData != null)
                 {
                     hashCode = (hashCode * 59) + this.MetadataProcessingData.GetHashCode();
+                }
+                if (this.ElectronicInvoiceFields != null)
+                {
+                    hashCode = (hashCode * 59) + this.ElectronicInvoiceFields.GetHashCode();
                 }
                 return hashCode;
             }

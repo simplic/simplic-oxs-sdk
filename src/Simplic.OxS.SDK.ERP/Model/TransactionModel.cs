@@ -110,13 +110,14 @@ namespace Simplic.OxS.SDK.ERP
         /// <param name="draftConvertInformation">draftConvertInformation.</param>
         /// <param name="cancelledTransactionId">Gets or sets the ID of the transaction this transaction cancels.  Only set for cancellation transactions..</param>
         /// <param name="electronicInvoice">electronicInvoice.</param>
+        /// <param name="electronicInvoiceFields">electronicInvoiceFields.</param>
         /// <param name="createDateTime">Gets or sets the date and time the transaction is created..</param>
         /// <param name="createUserId">Gets or sets the id of the user that created the transaction..</param>
         /// <param name="createUserName">Gets or sets the name of the user that created the transaction..</param>
         /// <param name="updateDateTime">Gets or sets the date and time the transaction is updated..</param>
         /// <param name="updateUserId">Gets or sets the id of the user that updated the transaction..</param>
         /// <param name="updateUserName">Gets or sets the name of the user that updated the transaction..</param>
-        public TransactionModel(Guid id = default(Guid), bool isDeleted = default(bool), string number = default(string), string reference = default(string), TransactionTransactionTypeModel type = default(TransactionTransactionTypeModel), DateTime? date = default(DateTime?), DateTime? deliveryDate = default(DateTime?), TermsOfPaymentModel termsOfPayment = default(TermsOfPaymentModel), PaymentMethodModel paymentMethod = default(PaymentMethodModel), CurrencyModel currency = default(CurrencyModel), string description = default(string), TransactionContactModel financialPartner = default(TransactionContactModel), TransactionContactModel deliveryAddress = default(TransactionContactModel), TransactionContactModel invoiceRecipient = default(TransactionContactModel), TransactionContactModel payer = default(TransactionContactModel), TransactionContactModel creator = default(TransactionContactModel), TransactionContactModel responsible = default(TransactionContactModel), TransactionContactModel representative = default(TransactionContactModel), List<TransactionItemModel> items = default(List<TransactionItemModel>), TransactionConvertState? convertState = default(TransactionConvertState?), DateTime? alternativePaymentDeadline = default(DateTime?), double? balance = default(double?), string barcode = default(string), string billToText = default(string), double? cashDiscountPercentValue = default(double?), double? cashDiscountTotal = default(double?), TransactionDocumentModel document = default(TransactionDocumentModel), List<TransactionDocumentModel> attachedDocuments = default(List<TransactionDocumentModel>), TransactionPeriodModel financialAccountingPeriod = default(TransactionPeriodModel), TransactionPeriodModel period = default(TransactionPeriodModel), List<string> states = default(List<string>), TransactionManualVatModel manualVat = default(TransactionManualVatModel), string notes = default(string), DateTime? dueDate = default(DateTime?), string referenceNumber = default(string), TaxGroupModel taxGroup = default(TaxGroupModel), double totalPrice = default(double), double totalPriceGross = default(double), double totalPriceNet = default(double), double totalPriceTax = default(double), int transactionYear = default(int), TransactionUserModel updateUser = default(TransactionUserModel), double signedTotalPriceNet = default(double), double signedTotalPriceGross = default(double), double signedTotalPrice = default(double), double signedTotalPriceTax = default(double), List<TaxKeyTotalPriceValuesModel> taxKeyTotalPrices = default(List<TaxKeyTotalPriceValuesModel>), int sign = default(int), OperationItemCombinationModeModel? operationItemCombinationMode = default(OperationItemCombinationModeModel?), bool isGross = default(bool), bool financialExportDisabled = default(bool), TransactionValidationResultModel validationResult = default(TransactionValidationResultModel), TransactionElectronicInvoiceValidationResultModel electronicInvoiceValidationResult = default(TransactionElectronicInvoiceValidationResultModel), TransactionEditableResultModel editableResult = default(TransactionEditableResultModel), TransactionReportingInformationModel reportingInformation = default(TransactionReportingInformationModel), List<CostCenterAssignmentModel> defaultCostCenters = default(List<CostCenterAssignmentModel>), List<CostCenterAssignmentModel> defaultCostObjects = default(List<CostCenterAssignmentModel>), MetadataProcessingDataModel metadataProcessingData = default(MetadataProcessingDataModel), DateTime? cashDiscountDate = default(DateTime?), DraftConvertInformationModel draftConvertInformation = default(DraftConvertInformationModel), Guid? cancelledTransactionId = default(Guid?), TransactionElectronicInvoiceModel electronicInvoice = default(TransactionElectronicInvoiceModel), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
+        public TransactionModel(Guid id = default(Guid), bool isDeleted = default(bool), string number = default(string), string reference = default(string), TransactionTransactionTypeModel type = default(TransactionTransactionTypeModel), DateTime? date = default(DateTime?), DateTime? deliveryDate = default(DateTime?), TermsOfPaymentModel termsOfPayment = default(TermsOfPaymentModel), PaymentMethodModel paymentMethod = default(PaymentMethodModel), CurrencyModel currency = default(CurrencyModel), string description = default(string), TransactionContactModel financialPartner = default(TransactionContactModel), TransactionContactModel deliveryAddress = default(TransactionContactModel), TransactionContactModel invoiceRecipient = default(TransactionContactModel), TransactionContactModel payer = default(TransactionContactModel), TransactionContactModel creator = default(TransactionContactModel), TransactionContactModel responsible = default(TransactionContactModel), TransactionContactModel representative = default(TransactionContactModel), List<TransactionItemModel> items = default(List<TransactionItemModel>), TransactionConvertState? convertState = default(TransactionConvertState?), DateTime? alternativePaymentDeadline = default(DateTime?), double? balance = default(double?), string barcode = default(string), string billToText = default(string), double? cashDiscountPercentValue = default(double?), double? cashDiscountTotal = default(double?), TransactionDocumentModel document = default(TransactionDocumentModel), List<TransactionDocumentModel> attachedDocuments = default(List<TransactionDocumentModel>), TransactionPeriodModel financialAccountingPeriod = default(TransactionPeriodModel), TransactionPeriodModel period = default(TransactionPeriodModel), List<string> states = default(List<string>), TransactionManualVatModel manualVat = default(TransactionManualVatModel), string notes = default(string), DateTime? dueDate = default(DateTime?), string referenceNumber = default(string), TaxGroupModel taxGroup = default(TaxGroupModel), double totalPrice = default(double), double totalPriceGross = default(double), double totalPriceNet = default(double), double totalPriceTax = default(double), int transactionYear = default(int), TransactionUserModel updateUser = default(TransactionUserModel), double signedTotalPriceNet = default(double), double signedTotalPriceGross = default(double), double signedTotalPrice = default(double), double signedTotalPriceTax = default(double), List<TaxKeyTotalPriceValuesModel> taxKeyTotalPrices = default(List<TaxKeyTotalPriceValuesModel>), int sign = default(int), OperationItemCombinationModeModel? operationItemCombinationMode = default(OperationItemCombinationModeModel?), bool isGross = default(bool), bool financialExportDisabled = default(bool), TransactionValidationResultModel validationResult = default(TransactionValidationResultModel), TransactionElectronicInvoiceValidationResultModel electronicInvoiceValidationResult = default(TransactionElectronicInvoiceValidationResultModel), TransactionEditableResultModel editableResult = default(TransactionEditableResultModel), TransactionReportingInformationModel reportingInformation = default(TransactionReportingInformationModel), List<CostCenterAssignmentModel> defaultCostCenters = default(List<CostCenterAssignmentModel>), List<CostCenterAssignmentModel> defaultCostObjects = default(List<CostCenterAssignmentModel>), MetadataProcessingDataModel metadataProcessingData = default(MetadataProcessingDataModel), DateTime? cashDiscountDate = default(DateTime?), DraftConvertInformationModel draftConvertInformation = default(DraftConvertInformationModel), Guid? cancelledTransactionId = default(Guid?), TransactionElectronicInvoiceModel electronicInvoice = default(TransactionElectronicInvoiceModel), TransactionElectronicInvoiceFieldsModel electronicInvoiceFields = default(TransactionElectronicInvoiceFieldsModel), DateTime createDateTime = default(DateTime), Guid? createUserId = default(Guid?), string createUserName = default(string), DateTime updateDateTime = default(DateTime), Guid? updateUserId = default(Guid?), string updateUserName = default(string))
         {
             this.Id = id;
             this.IsDeleted = isDeleted;
@@ -180,6 +181,7 @@ namespace Simplic.OxS.SDK.ERP
             this.DraftConvertInformation = draftConvertInformation;
             this.CancelledTransactionId = cancelledTransactionId;
             this.ElectronicInvoice = electronicInvoice;
+            this.ElectronicInvoiceFields = electronicInvoiceFields;
             this.CreateDateTime = createDateTime;
             this.CreateUserId = createUserId;
             this.CreateUserName = createUserName;
@@ -585,6 +587,12 @@ namespace Simplic.OxS.SDK.ERP
         public TransactionElectronicInvoiceModel ElectronicInvoice { get; set; }
 
         /// <summary>
+        /// Gets or Sets ElectronicInvoiceFields
+        /// </summary>
+        [DataMember(Name = "electronicInvoiceFields", EmitDefaultValue = false)]
+        public TransactionElectronicInvoiceFieldsModel ElectronicInvoiceFields { get; set; }
+
+        /// <summary>
         /// Gets or sets the date and time the transaction is created.
         /// </summary>
         /// <value>Gets or sets the date and time the transaction is created.</value>
@@ -696,6 +704,7 @@ namespace Simplic.OxS.SDK.ERP
             sb.Append("  DraftConvertInformation: ").Append(DraftConvertInformation).Append("\n");
             sb.Append("  CancelledTransactionId: ").Append(CancelledTransactionId).Append("\n");
             sb.Append("  ElectronicInvoice: ").Append(ElectronicInvoice).Append("\n");
+            sb.Append("  ElectronicInvoiceFields: ").Append(ElectronicInvoiceFields).Append("\n");
             sb.Append("  CreateDateTime: ").Append(CreateDateTime).Append("\n");
             sb.Append("  CreateUserId: ").Append(CreateUserId).Append("\n");
             sb.Append("  CreateUserName: ").Append(CreateUserName).Append("\n");
@@ -1039,6 +1048,11 @@ namespace Simplic.OxS.SDK.ERP
                     this.ElectronicInvoice.Equals(input.ElectronicInvoice))
                 ) && 
                 (
+                    this.ElectronicInvoiceFields == input.ElectronicInvoiceFields ||
+                    (this.ElectronicInvoiceFields != null &&
+                    this.ElectronicInvoiceFields.Equals(input.ElectronicInvoiceFields))
+                ) && 
+                (
                     this.CreateDateTime == input.CreateDateTime ||
                     (this.CreateDateTime != null &&
                     this.CreateDateTime.Equals(input.CreateDateTime))
@@ -1281,6 +1295,10 @@ namespace Simplic.OxS.SDK.ERP
                 if (this.ElectronicInvoice != null)
                 {
                     hashCode = (hashCode * 59) + this.ElectronicInvoice.GetHashCode();
+                }
+                if (this.ElectronicInvoiceFields != null)
+                {
+                    hashCode = (hashCode * 59) + this.ElectronicInvoiceFields.GetHashCode();
                 }
                 if (this.CreateDateTime != null)
                 {

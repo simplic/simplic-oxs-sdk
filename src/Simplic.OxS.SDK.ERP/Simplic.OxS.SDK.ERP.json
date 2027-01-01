@@ -18699,6 +18699,9 @@
                     },
                     "metadataProcessingData": {
                         "$ref": "#/components/schemas/MetadataProcessingDataRequest"
+                    },
+                    "electronicInvoiceFields": {
+                        "$ref": "#/components/schemas/TransactionElectronicInvoiceFieldsRequest"
                     }
                 },
                 "additionalProperties": false,
@@ -20139,6 +20142,36 @@
                     },
                     "invoiceReferencedDocument": {
                         "$ref": "#/components/schemas/InvoiceReferencedDocumentRequest"
+                    },
+                    "projectReference": {
+                        "type": "string",
+                        "description": "Gets or sets the project reference ID (BT-11).",
+                        "nullable": true
+                    },
+                    "projectName": {
+                        "type": "string",
+                        "description": "Gets or sets the project name (BT-11). Falls back to the project reference if not set.",
+                        "nullable": true
+                    },
+                    "contractReference": {
+                        "type": "string",
+                        "description": "Gets or sets the contract reference (BT-12).",
+                        "nullable": true
+                    },
+                    "purchaseOrderReference": {
+                        "type": "string",
+                        "description": "Gets or sets the purchase order reference (BT-13).",
+                        "nullable": true
+                    },
+                    "despatchAdviceReference": {
+                        "type": "string",
+                        "description": "Gets or sets the despatch advice reference (BT-16).",
+                        "nullable": true
+                    },
+                    "buyerAccountingReference": {
+                        "type": "string",
+                        "description": "Gets or sets the buyer accounting reference (BT-19).",
+                        "nullable": true
                     }
                 },
                 "additionalProperties": false,
@@ -24877,6 +24910,90 @@
                 "additionalProperties": false,
                 "description": "Represents the shared model for the result of validating a transaction for editability."
             },
+            "TransactionElectronicInvoiceFieldsModel": {
+                "type": "object",
+                "properties": {
+                    "buyerReference": {
+                        "type": "string",
+                        "description": "Gets or sets the buyer reference (BT-10, e.g. Leitweg-ID).\n\nIf set, it is used instead of the buyer reference of the personal account.",
+                        "nullable": true
+                    },
+                    "projectReference": {
+                        "type": "string",
+                        "description": "Gets or sets the project reference ID (BT-11).",
+                        "nullable": true
+                    },
+                    "projectName": {
+                        "type": "string",
+                        "description": "Gets or sets the project name (BT-11). Falls back to the project reference ID if empty.",
+                        "nullable": true
+                    },
+                    "contractReference": {
+                        "type": "string",
+                        "description": "Gets or sets the contract reference (BT-12).",
+                        "nullable": true
+                    },
+                    "purchaseOrderReference": {
+                        "type": "string",
+                        "description": "Gets or sets the purchase order reference (BT-13), e.g. the order number of the buyer.",
+                        "nullable": true
+                    },
+                    "despatchAdviceReference": {
+                        "type": "string",
+                        "description": "Gets or sets the despatch advice reference (BT-16).",
+                        "nullable": true
+                    },
+                    "buyerAccountingReference": {
+                        "type": "string",
+                        "description": "Gets or sets the buyer accounting reference (BT-19).",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the transaction specific fields used when creating an electronic invoice."
+            },
+            "TransactionElectronicInvoiceFieldsRequest": {
+                "type": "object",
+                "properties": {
+                    "buyerReference": {
+                        "type": "string",
+                        "description": "Gets or sets the buyer reference (BT-10, e.g. Leitweg-ID).",
+                        "nullable": true
+                    },
+                    "projectReference": {
+                        "type": "string",
+                        "description": "Gets or sets the project reference ID (BT-11).",
+                        "nullable": true
+                    },
+                    "projectName": {
+                        "type": "string",
+                        "description": "Gets or sets the project name (BT-11).",
+                        "nullable": true
+                    },
+                    "contractReference": {
+                        "type": "string",
+                        "description": "Gets or sets the contract reference (BT-12).",
+                        "nullable": true
+                    },
+                    "purchaseOrderReference": {
+                        "type": "string",
+                        "description": "Gets or sets the purchase order reference (BT-13).",
+                        "nullable": true
+                    },
+                    "despatchAdviceReference": {
+                        "type": "string",
+                        "description": "Gets or sets the despatch advice reference (BT-16).",
+                        "nullable": true
+                    },
+                    "buyerAccountingReference": {
+                        "type": "string",
+                        "description": "Gets or sets the buyer accounting reference (BT-19).",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Represents the transaction specific fields used when creating an electronic invoice."
+            },
             "TransactionElectronicInvoiceModel": {
                 "type": "object",
                 "properties": {
@@ -25840,6 +25957,9 @@
                     },
                     "electronicInvoice": {
                         "$ref": "#/components/schemas/TransactionElectronicInvoiceModel"
+                    },
+                    "electronicInvoiceFields": {
+                        "$ref": "#/components/schemas/TransactionElectronicInvoiceFieldsModel"
                     },
                     "createDateTime": {
                         "type": "string",
@@ -27505,6 +27625,9 @@
                     },
                     "metadataProcessingData": {
                         "$ref": "#/components/schemas/MetadataProcessingDataRequest"
+                    },
+                    "electronicInvoiceFields": {
+                        "$ref": "#/components/schemas/TransactionElectronicInvoiceFieldsRequest"
                     }
                 },
                 "additionalProperties": false,
